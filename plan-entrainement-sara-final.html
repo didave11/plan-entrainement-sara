@@ -1,0 +1,3384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Entraînement - Sara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Manrope', system-ui, sans-serif;
+            background: #f3f4f7;
+            color: #14213d;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        input[type=range] {
+            accent-color: #ff5a36;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(120deg, #14213d 0%, #1e3c72 55%, #2a5298 100%);
+            color: white;
+            padding: 36px 30px;
+            clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
+            margin-bottom: 28px;
+            text-align: left;
+            position: relative;
+        }
+
+        header h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.4em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            line-height: 1.05;
+            margin-bottom: 8px;
+        }
+
+        header h1 .accent {
+            color: #ff8a5c;
+        }
+
+        header .subtitle {
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 1.05em;
+            margin-bottom: 22px;
+        }
+
+        header .meta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            flex: 1;
+            min-width: 110px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .meta-item.accent {
+            background: rgba(255, 138, 92, 0.22);
+        }
+
+        .meta-label {
+            font-size: 0.68em;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-top: 2px;
+        }
+
+        .meta-value {
+            font-weight: 800;
+            color: #fff;
+            font-size: 1.2em;
+        }
+
+        .meta-item.accent .meta-value {
+            color: #ff8a5c;
+        }
+
+        .intro {
+            background: white;
+            padding: 24px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(20, 33, 61, 0.06);
+            border-left: 4px solid #14213d;
+        }
+
+        .intro h2 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            color: #14213d;
+            margin-bottom: 14px;
+            font-size: 1.15em;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 15px;
+        }
+
+        .intro-box {
+            padding: 14px;
+            background: #f7f8fa;
+            border-radius: 10px;
+        }
+
+        .intro-box strong {
+            color: #14213d;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .objectives {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .objective-card {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            border-left: 4px solid #3aa0ff;
+            box-shadow: 0 2px 8px rgba(20, 33, 61, 0.06);
+        }
+
+        .objective-card:nth-child(2) {
+            border-left-color: #ff5a36;
+        }
+
+        .objective-card:nth-child(3) {
+            border-left-color: #f5a623;
+        }
+
+        .objective-card:nth-child(4) {
+            border-left-color: #2ecc71;
+        }
+
+        .objective-card h3 {
+            font-size: 0.78em;
+            color: #8a93a6;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .objective-card p {
+            font-size: 1.05em;
+            color: #14213d;
+            font-weight: 600;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            padding: 9px 18px;
+            border: none;
+            background: #f1f3f7;
+            color: #5b6579;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            font-size: 0.85em;
+        }
+
+        .nav-btn.active {
+            background: #14213d;
+            color: white;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .weeks-container {
+            display: grid;
+            gap: 26px;
+        }
+
+        .week {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(20, 33, 61, 0.08);
+        }
+
+        .week.hidden {
+            display: none;
+        }
+
+        .week-header {
+            background: linear-gradient(120deg, #14213d, #1e3c72);
+            color: white;
+            padding: 20px 26px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .week-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.25em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .week-dates {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9em;
+            margin-top: 2px;
+        }
+
+        .week-theme {
+            background: rgba(255, 138, 92, 0.22);
+            color: #ff8a5c;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 0.85em;
+            font-weight: 700;
+        }
+
+        .week-content {
+            padding: 24px;
+        }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        .day-card {
+            border-radius: 12px;
+            border: 1px solid #e9ecef;
+            overflow: hidden;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            cursor: pointer;
+        }
+
+        .day-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(20, 33, 61, 0.12);
+        }
+
+        .session-status {
+            padding: 8px 16px;
+            font-size: 0.82em;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            min-height: 18px;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(20, 33, 61, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            max-width: 560px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: #f1f2f6;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1em;
+            color: #555;
+        }
+
+        .modal-close:hover {
+            background: #dcdde1;
+        }
+
+        .modal-options {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .option-btn {
+            padding: 9px 18px;
+            border: 2px solid #dcdde1;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .option-btn.option-selected {
+            background: #14213d;
+            color: white;
+            border-color: #14213d;
+        }
+
+        .export-btn {
+            padding: 9px 18px;
+            border: 2px solid #2ecc71;
+            background: white;
+            color: #1d8348;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9em;
+        }
+
+        .export-btn:hover {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .day-header {
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1em;
+            color: #14213d;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .day-card.rest {
+            background: #f0f9f4;
+            border-color: #d5f0e0;
+        }
+
+        .day-card.intensity-low {
+            background: #eff7ff;
+            border-color: #cfe6ff;
+        }
+
+        .day-card.intensity-medium {
+            background: #fff9ec;
+            border-color: #ffe9c2;
+        }
+
+        .day-card.intensity-high {
+            background: #fff6f2;
+            border-color: #ffe0d2;
+        }
+
+        .day-content {
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .training-block {
+            margin-bottom: 0;
+        }
+
+        .training-title {
+            font-weight: 700;
+            color: #14213d;
+            margin-bottom: 4px;
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .training-details {
+            font-size: 0.86em;
+            color: #4a5468;
+            line-height: 1.5;
+        }
+
+        .intensity-badge {
+            display: inline-block;
+            padding: 4px 11px;
+            border-radius: 20px;
+            font-size: 0.68em;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: #fff;
+        }
+
+        .intensity-low {
+            background: #3aa0ff;
+        }
+
+        .intensity-medium {
+            background: #f5a623;
+        }
+
+        .intensity-high {
+            background: #ff5a36;
+        }
+
+        .intensity-rest {
+            background: #2ecc71;
+        }
+
+        .weekly-summary {
+            background: #f7f8fa;
+            padding: 18px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .weekly-summary h4 {
+            font-family: 'Oswald', sans-serif;
+            color: #14213d;
+            margin-bottom: 12px;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            font-weight: 600;
+        }
+
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 14px;
+        }
+
+        .stat {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.3em;
+            font-weight: 800;
+            color: #14213d;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.72em;
+            color: #8a93a6;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 7px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 6px 0 4px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: #e74c3c;
+            border-radius: 4px;
+            transition: width 0.4s ease, background 0.4s ease;
+            width: 0%;
+        }
+
+        .progress-bar-detail {
+            font-size: 0.68em;
+            color: #8a93a6;
+        }
+
+        .footer {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            margin-top: 34px;
+            box-shadow: 0 2px 10px rgba(20, 33, 61, 0.06);
+            border-top: 4px solid #14213d;
+            text-align: center;
+        }
+
+        .footer h3 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            color: #14213d;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            font-size: 1.15em;
+        }
+
+        .footer-tips {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 0;
+            text-align: left;
+        }
+
+        .footer-tip {
+            padding: 14px;
+            background: #f7f8fa;
+            border-radius: 10px;
+            border-left: 3px solid #14213d;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-tip:hover {
+            background: #e8ebf0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(20, 33, 61, 0.1);
+        }
+
+        .footer-tip strong {
+            color: #14213d;
+            display: block;
+            margin-bottom: 0;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .days-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navigation {
+                justify-content: flex-start;
+            }
+
+            .week-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        .emoji {
+            font-size: 1.2em;
+        }
+
+        #pdfPrintArea {
+            display: none;
+        }
+
+        @media print {
+            body > *:not(#pdfPrintArea) {
+                display: none !important;
+            }
+            #pdfPrintArea {
+                display: block !important;
+            }
+            #pdfPrintArea h1 {
+                color: #ff5a36;
+                font-size: 24px;
+                text-align: center;
+                margin-bottom: 5px;
+            }
+            #pdfPrintArea h2 {
+                color: #14213d;
+                font-size: 16px;
+                margin-top: 20px;
+                margin-bottom: 10px;
+                border-bottom: 2px solid #ff5a36;
+            }
+            #pdfPrintArea table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 15px;
+                font-size: 11px;
+            }
+            #pdfPrintArea th {
+                background: #f7f8fa;
+                padding: 6px;
+                text-align: left;
+                border-bottom: 1px solid #ddd;
+                font-weight: bold;
+            }
+            #pdfPrintArea td {
+                padding: 6px;
+                border-bottom: 1px solid #eee;
+            }
+            #pdfPrintArea tr:nth-child(even) {
+                background: #f9f9f9;
+            }
+            #pdfPrintArea .week-section {
+                page-break-inside: avoid;
+                margin-bottom: 20px;
+            }
+        }
+
+        /* Mode Nuit */
+        body.dark-mode {
+            background: #1a1a2e;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode header {
+            background: linear-gradient(120deg, #0f3460 0%, #16213e 55%, #1a3a52 100%);
+        }
+
+        body.dark-mode header h1 {
+            color: white;
+        }
+
+        body.dark-mode .meta-item {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-mode .meta-value {
+            color: #fff;
+        }
+
+        body.dark-mode .meta-label {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        body.dark-mode .intro {
+            background: #2a2a3e;
+            border-color: #3a3a4e;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .intro h2 {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .intro-box {
+            background: #333349;
+            border-color: #3a3a4e;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .intro-box strong {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .objective-card {
+            background: #2a2a3e;
+            border-left-color: #3aa0ff;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .objective-card h3 {
+            color: #999;
+        }
+
+        body.dark-mode .objective-card p {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .nav-btn {
+            background: #333349;
+            color: #a0a0b0;
+            border-color: #3a3a4e;
+        }
+
+        body.dark-mode .nav-btn.active {
+            background: #ff5a36;
+            color: white;
+        }
+
+        body.dark-mode .week {
+            background: #2a2a3e;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        body.dark-mode .week-header {
+            background: linear-gradient(120deg, #0f3460, #16213e);
+        }
+
+        body.dark-mode .day-card {
+            background: #333349;
+            border-color: #3a3a4e;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .day-card.rest {
+            background: rgba(46, 204, 113, 0.1);
+            border-color: rgba(46, 204, 113, 0.2);
+        }
+
+        body.dark-mode .day-card.intensity-low {
+            background: rgba(58, 160, 255, 0.1);
+            border-color: rgba(58, 160, 255, 0.2);
+        }
+
+        body.dark-mode .day-card.intensity-medium {
+            background: rgba(245, 166, 35, 0.1);
+            border-color: rgba(245, 166, 35, 0.2);
+        }
+
+        body.dark-mode .day-card.intensity-high {
+            background: rgba(255, 90, 54, 0.1);
+            border-color: rgba(255, 90, 54, 0.2);
+        }
+
+        body.dark-mode .day-header {
+            background: #333349;
+            border-color: #3a3a4e;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .day-content {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .training-title {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .training-details {
+            background: rgba(58, 160, 255, 0.1);
+            color: #b0b0c0;
+            border-color: rgba(58, 160, 255, 0.2);
+        }
+
+        body.dark-mode .modal-box {
+            background: #2a2a3e;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .modal-close {
+            background: #333349;
+            color: #a0a0b0;
+        }
+
+        body.dark-mode .modal-close:hover {
+            background: #3a3a4e;
+        }
+
+        body.dark-mode .option-btn {
+            background: #333349;
+            border-color: #3a3a4e;
+            color: #b0b0c0;
+        }
+
+        body.dark-mode .option-btn.option-selected {
+            background: #ff5a36;
+            color: white;
+            border-color: #ff5a36;
+        }
+
+        body.dark-mode .weekly-summary {
+            background: #333349;
+            border-color: #3a3a4e;
+        }
+
+        body.dark-mode .stat {
+            background: #2a2a3e;
+            border-color: #3a3a4e;
+        }
+
+        body.dark-mode .stat-value {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .progress-bar-container {
+            background: #333349;
+        }
+
+        body.dark-mode .footer {
+            background: #2a2a3e;
+            border-top-color: #3a3a4e;
+        }
+
+        body.dark-mode .footer h3 {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .footer-tip {
+            background: #333349;
+            border-left-color: #ff5a36;
+        }
+
+        body.dark-mode .footer-tip:hover {
+            background: #3d3d52;
+            box-shadow: 0 4px 12px rgba(255, 90, 54, 0.2);
+        }
+
+        body.dark-mode .footer-tip strong {
+            color: #e0e0e0;
+        }
+
+        .daily-quote {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 14px;
+            padding: 24px;
+            margin: 0 0 20px 0;
+            color: white;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.2);
+        }
+
+        .daily-quote-text {
+            font-size: 1.15em;
+            font-style: italic;
+            margin: 0 0 12px 0;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .daily-quote-author {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        body.dark-mode .daily-quote {
+            background: linear-gradient(135deg, #4c3a72 0%, #2a2147 100%);
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.1);
+        }
+
+        body.dark-mode table {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode th {
+            background: #333349 !important;
+            color: #e0e0e0;
+            border-bottom-color: #3a3a4e;
+        }
+
+        body.dark-mode td {
+            border-bottom-color: #3a3a4e;
+        }
+
+        body.dark-mode tr:nth-child(even) {
+            background: #333349 !important;
+        }
+
+        body.dark-mode .export-btn {
+            border-color: #3aa0ff;
+            color: #3aa0ff;
+        }
+
+        body.dark-mode .export-btn:hover {
+            background: rgba(58, 160, 255, 0.1);
+        }
+
+        body.dark-mode input[type=number],
+        body.dark-mode input[type=text],
+        body.dark-mode input[type=date],
+        body.dark-mode textarea {
+            background: #333349;
+            color: #e0e0e0;
+            border-color: #3a3a4e;
+        }
+
+        body.dark-mode input[type=number]::placeholder,
+        body.dark-mode textarea::placeholder {
+            color: #808090;
+        }
+
+        /* Badge de synchronisation en mode dark */
+        body.dark-mode #storageStatusIndicator {
+            filter: invert(1) brightness(0.9);
+        }
+
+        #nightModeToggle {
+            transition: transform 0.3s ease;
+        }
+
+        body.dark-mode #nightModeToggle {
+            background: rgba(255, 255, 255, 0.15) !important;
+        }
+
+        body.dark-mode #nightModeToggle:hover {
+            background: rgba(255, 255, 255, 0.25) !important;
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        #initialLoadOverlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="initialLoadOverlay" style="position:fixed; inset:0; background:#14213d; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; transition:opacity 0.3s ease;">
+        <div style="width:48px; height:48px; border:4px solid rgba(255,255,255,0.2); border-top-color:#ff5a36; border-radius:50%; animation:spin 0.8s linear infinite;"></div>
+        <div style="color:white; font-family: Arial, sans-serif; font-size:1em;">Chargement du plan d'entraînement...</div>
+    </div>
+    <div class="container">
+        <header>
+            <button id="nightModeToggle" onclick="toggleNightMode()" style="position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 1.1em; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">🌙</button>
+            <h1>Plan Entraînement<span class="accent"> — SARA</span></h1>
+            <p class="subtitle">Préparation intensive pour la section sportive football</p>
+            <div class="meta">
+                <div class="meta-item">
+                    <div class="meta-value">14 ans</div>
+                    <div class="meta-label">Athlète</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-value">7 semaines</div>
+                    <div class="meta-label">Durée</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-value">6 juil.</div>
+                    <div class="meta-label">Début</div>
+                </div>
+                <div class="meta-item accent">
+                    <div class="meta-value">21 août</div>
+                    <div class="meta-label">Fin</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="daily-quote">
+            <p class="daily-quote-text" id="quoteText">✨ Chargement de la citation du jour...</p>
+            <p class="daily-quote-author" id="quoteAuthor"></p>
+        </div>
+
+        <div id="storageStatusIndicator" style="padding: 12px 20px; margin: 0 0 20px 0; text-align: center; font-size: 0.9em; border-radius: 10px;">⏳ Chargement des données partagées...</div>
+
+        <div class="intro" style="border-left-color: #3aa0ff;">
+            <h2 style="cursor: pointer;" onclick="openModalById('hydrationModal')">💧 Calculateur d'hydratation</h2>
+            <p id="hydrationTeaser" style="margin: 0 0 15px; color: #7f8c8d; cursor: pointer;" onclick="openModalById('hydrationModal')">2-3L d'eau par jour, surtout les jours d'entraînement intense. Cliquez sur le titre pour voir le détail.</p>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px;">
+                <button onclick="ajouterHydratation(25)" style="padding: 9px 16px; background: #3aa0ff; color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.9em;">🥛 Verre (25cl)</button>
+                <button onclick="ajouterHydratation(50)" style="padding: 9px 16px; background: #14213d; color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.9em;">🍶 Gourde (50cl)</button>
+                <input type="number" id="hydrationCustomInput" placeholder="cl" step="1" min="1" style="padding: 8px 10px; border: 2px solid #3aa0ff; border-radius: 8px; font-size: 0.9em; width: 70px;">
+                <button onclick="ajouterHydratationCustom()" style="padding: 9px 16px; background: white; color: #3aa0ff; border: 2px solid #3aa0ff; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.9em;">✏️ Autre</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px;">
+                <span id="hydrationTodayLabel" style="font-weight: 700; color:#14213d;">Aujourd'hui : 0 ml</span>
+                <span id="hydrationTodayPct" style="font-size:0.85em; color:#7f8c8d;">0%</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="hydrationProgressBar" style="background:#3aa0ff;"></div>
+            </div>
+            <div class="progress-bar-detail">Objectif indicatif : 2 500 ml/jour (2-3L)</div>
+        </div>
+
+        <div id="hydrationModal" class="modal-overlay" onclick="if(event.target===this) closeModalById('hydrationModal')">
+            <div class="modal-box" style="max-width: 600px;">
+                <button class="modal-close" onclick="closeModalById('hydrationModal')">✕</button>
+                <h2 style="color: #3aa0ff; margin-bottom: 5px; padding-right: 30px;">💧 Suivi de l'hydratation</h2>
+                <p style="margin-bottom: 15px; color: #7f8c8d;">L'objectif de 2-3L par jour est particulièrement important les jours d'entraînement intense. Ce suivi remet le compteur à zéro chaque nouveau jour.</p>
+                <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">
+                    <span id="hydrationModalTodayLabel" style="font-weight: 800; font-size: 1.2em; color:#14213d;">0 ml</span>
+                    <span id="hydrationModalTodayPct" style="font-size:0.9em; color:#7f8c8d;">0% de l'objectif</span>
+                </div>
+                <div class="progress-bar-container" style="height:10px;">
+                    <div class="progress-bar-fill" id="hydrationModalProgressBar" style="background:#3aa0ff;"></div>
+                </div>
+                <h3 style="color:#14213d; margin:20px 0 10px; font-size:1em;">📋 Historique du jour</h3>
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.9em;">
+                    <thead>
+                        <tr style="background: #f8f9fa; border-bottom: 2px solid #3aa0ff;">
+                            <th style="padding: 8px; text-align: left;">Heure</th>
+                            <th style="padding: 8px; text-align: left;">Quantité</th>
+                            <th style="padding: 8px; text-align: left;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="hydrationLogBody">
+                        <tr><td colspan="3" style="padding:12px; color:#7f8c8d; text-align:center;">Aucune entrée aujourd'hui.</td></tr>
+                    </tbody>
+                </table>
+                <button onclick="reinitialiserHydratationJour()" style="margin-top: 15px; width:100%; padding: 10px; background: white; color: #e74c3c; border: 2px solid #e74c3c; border-radius: 6px; font-weight: 700; cursor: pointer;">🗑️ Réinitialiser le compteur du jour</button>
+            </div>
+        </div>
+
+        <div class="intro">
+            <h2>📋 Vue d'ensemble du programme</h2>
+            <div class="intro-grid">
+                <div class="intro-box">
+                    <strong>Philosophie</strong>
+                    Programme progressif alternant les disciplines pour un développement équilibré, optimisant récupération et adaptation.
+                </div>
+                <div class="intro-box">
+                    <strong>Volume horaire</strong>
+                    6-8 heures d'entraînement par semaine, réparties intelligemment sur 6 jours (1 jour complet de repos).
+                </div>
+                <div class="intro-box">
+                    <strong>Spécificité football</strong>
+                    Focus sur l'explosivité, l'agilité, l'endurance, et la stabilité articulaire requises en football moderne.
+                </div>
+            </div>
+        </div>
+
+        <div class="objectives">
+            <div class="objective-card">
+                <h3>Endurance aérobie</h3>
+                <p>Augmenter le VO2 max et la capacité cardiaque</p>
+            </div>
+            <div class="objective-card">
+                <h3>Puissance & explosivité</h3>
+                <p>Développer les sprints et les changements de direction</p>
+            </div>
+            <div class="objective-card">
+                <h3>Force musculaire</h3>
+                <p>Renforcer jambes, core et la stabilité articulaire</p>
+            </div>
+            <div class="objective-card">
+                <h3>Agilité & coordination</h3>
+                <p>Améliorer les mouvements spécifiques au football</p>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(120deg, #14213d 0%, #1e3c72 55%, #2a5298 100%); border-radius: 16px; padding: 32px; margin-bottom: 28px; box-shadow: 0 8px 24px rgba(20, 33, 61, 0.15); color: white; overflow: hidden; position: relative;">
+            <div style="position: absolute; top: -40px; right: -40px; width: 200px; height: 200px; background: rgba(255, 255, 255, 0.06); border-radius: 50%;"></div>
+            <div style="position: absolute; bottom: -60px; left: -60px; width: 220px; height: 220px; background: rgba(255, 255, 255, 0.04); border-radius: 50%;"></div>
+            <div style="position: relative; z-index: 1;">
+                <div style="font-size: 0.75em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 16px; color: #ff8a5c;">🎯 Vitesse Maximale Aérobie</div>
+                <div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 28px;">
+                    <div id="vmaCurrentValue" style="font-size: 3.8em; font-weight: 800; font-family: 'Oswald', sans-serif; line-height: 1; color: #ff8a5c;">—</div>
+                    <div style="font-size: 1.2em; font-weight: 600; opacity: 0.95;">km/h</div>
+                </div>
+                <div style="background: rgba(255, 138, 92, 0.12); border-radius: 12px; padding: 14px 16px; margin-bottom: 18px; border: 1px solid rgba(255, 138, 92, 0.2); display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                    <input type="number" id="vmaInputQuick" step="0.5" placeholder="12.5" style="padding: 8px 12px; border: none; border-radius: 8px; font-size: 0.9em; width: 90px; background: white; color: #14213d; font-weight: 600;">
+                    <button onclick="sauvegarderVMA()" style="padding: 8px 16px; background: #ff5a36; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.85em; transition: all 0.2s ease;" onmouseover="this.style.opacity='0.9'; this.style.transform='scale(1.05)'" onmouseout="this.style.opacity='1'; this.style.transform='scale(1)'">Calculer</button>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <button onclick="openModalById('protocolModal')" style="padding: 14px 16px; background: rgba(255, 138, 92, 0.15); color: white; border: 1.5px solid rgba(255, 138, 92, 0.35); border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.95em; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 8px;" onmouseover="this.style.background='rgba(255, 138, 92, 0.25)'; this.style.transform='translateY(-2px)'" onmouseout="this.style.background='rgba(255, 138, 92, 0.15)'; this.style.transform='translateY(0)'">
+                        <span style="font-size: 1.2em;">📋</span> Protocole
+                    </button>
+                    <button onclick="openModalById('vmaHistoryModal')" style="padding: 14px 16px; background: rgba(255, 138, 92, 0.15); color: white; border: 1.5px solid rgba(255, 138, 92, 0.35); border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.95em; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 8px;" onmouseover="this.style.background='rgba(255, 138, 92, 0.25)'; this.style.transform='translateY(-2px)'" onmouseout="this.style.background='rgba(255, 138, 92, 0.15)'; this.style.transform='translateY(0)'">
+                        <span style="font-size: 1.2em;">📈</span> Historique
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn active" onclick="showAllWeeks()">📅 Voir tout</button>
+            <button class="nav-btn" onclick="filterWeek(1)">Semaine 1</button>
+            <button class="nav-btn" onclick="filterWeek(2)">Semaine 2</button>
+            <button class="nav-btn" onclick="filterWeek(3)">Semaine 3</button>
+            <button class="nav-btn" onclick="filterWeek(4)">Semaine 4</button>
+            <button class="nav-btn" onclick="filterWeek(5)">Semaine 5</button>
+            <button class="nav-btn" onclick="filterWeek(6)">Semaine 6</button>
+            <button class="nav-btn" onclick="filterWeek(7)">Semaine 7</button>
+        </div>
+
+        <div class="navigation">
+            <button class="export-btn" onclick="openModalById('exportChoiceModal')">💾 Exporter</button>
+            <button class="export-btn" onclick="document.getElementById('importFile').click()">📂 Importer</button>
+            <input type="file" id="importFile" accept="application/json" style="display:none;" onchange="importerSuivi(event)">
+        </div>
+        <p style="text-align:center; color:#7f8c8d; font-size:0.85em; margin-bottom: 20px;">💡 Cliquez sur une tuile de séance pour voir le détail complet et indiquer si elle a été réalisée.</p>
+
+        <div class="weeks-container" id="weeksContainer"></div>
+
+        <div class="footer">
+            <h3>💡 Recommandations essentielles</h3>
+            <div class="footer-tips">
+                <div class="footer-tip" onclick="ouvrirRecommandation('hydration')">
+                    <strong>💧 Hydratation & Nutrition</strong>
+                </div>
+                <div class="footer-tip" onclick="ouvrirRecommandation('sommeil')">
+                    <strong>😴 Sommeil</strong>
+                </div>
+                <div class="footer-tip" onclick="ouvrirRecommandation('flexibilite')">
+                    <strong>🔄 Flexibilité du programme</strong>
+                </div>
+                <div class="footer-tip" onclick="ouvrirRecommandation('intensite')">
+                    <strong>📈 Intensité progressive</strong>
+                </div>
+                <div class="footer-tip" onclick="ouvrirRecommandation('suivi')">
+                    <strong>📋 Suivi & Ajustements</strong>
+                </div>
+                <div class="footer-tip" onclick="ouvrirRecommandation('prevention')">
+                    <strong>🛡️ Prévention des blessures</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="sessionModal" class="modal-overlay" onclick="if(event.target===this) closeModal()">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <div id="recommendationModal" class="modal-overlay" onclick="if(event.target===this) this.style.display='none'">
+        <div class="modal-box" style="max-width: 500px;">
+            <button class="modal-close" onclick="this.parentElement.parentElement.style.display='none'">✕</button>
+            <h2 id="recommendationTitle" style="color: #14213d; margin-bottom: 15px;"></h2>
+            <p id="recommendationDetails" style="color: #4a5468; line-height: 1.6; font-size: 0.95em;"></p>
+        </div>
+    </div>
+
+    <div id="exportChoiceModal" class="modal-overlay" onclick="if(event.target===this) closeModalById('exportChoiceModal')">
+        <div class="modal-box" style="max-width: 420px;">
+            <button class="modal-close" onclick="closeModalById('exportChoiceModal')">✕</button>
+            <h2 style="color: #14213d; margin-bottom: 5px; padding-right: 30px;">💾 Exporter le suivi</h2>
+            <p style="margin-bottom: 20px; color: #7f8c8d;">Choisissez un format d'export.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <button onclick="closeModalById('exportChoiceModal'); exporterSuivi();" style="display:flex; align-items:center; gap:12px; padding: 14px 16px; background: white; border: 2px solid #14213d; border-radius: 10px; cursor: pointer; text-align:left; font-size: 1em; font-weight: 700; color:#14213d;">
+                    💾 <span>Exporter en JSON<br><span style="font-weight:400; font-size:0.8em; color:#7f8c8d;">Pour sauvegarder et réimporter plus tard</span></span>
+                </button>
+                <button onclick="closeModalById('exportChoiceModal'); exporterGoogleSheets();" style="display:flex; align-items:center; gap:12px; padding: 14px 16px; background: white; border: 2px solid #1f73e6; border-radius: 10px; cursor: pointer; text-align:left; font-size: 1em; font-weight: 700; color:#1f73e6;">
+                    📊 <span>Créer un Google Sheet<br><span style="font-weight:400; font-size:0.8em; color:#7f8c8d;">Tableau éditable et partageable</span></span>
+                </button>
+                <button onclick="closeModalById('exportChoiceModal'); exporterPDF();" style="display:flex; align-items:center; gap:12px; padding: 14px 16px; background: white; border: 2px solid #ff5a36; border-radius: 10px; cursor: pointer; text-align:left; font-size: 1em; font-weight: 700; color:#ff5a36;">
+                    📄 <span>Exporter en PDF<br><span style="font-weight:400; font-size:0.8em; color:#7f8c8d;">Rapport prêt à imprimer ou partager</span></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="vmaCalculatorModal" class="modal-overlay" onclick="if(event.target===this) closeModalById('vmaCalculatorModal')">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModalById('vmaCalculatorModal')">✕</button>
+            <h2 style="color: #ff5a36; margin-bottom: 5px; padding-right: 30px;">🎯 Calculateur d'allures personnalisées (VMA)</h2>
+            <p style="margin-bottom: 15px; color: #7f8c8d;">Les allures utilisées dans le programme ("facile", "allure 10K", "allure 5K"...) n'ont de sens qu'une fois la <strong>VMA</strong> (Vitesse Maximale Aérobie) de Sara connue. Faites-lui passer le test décrit dans le protocole, notez la distance parcourue, entrez sa VMA en km/h dans le champ de la tuile, puis cliquez sur "Calculer ses allures".</p>
+            <p id="vmaResultsEmpty" style="color: #7f8c8d; font-style: italic;">Aucun calcul pour l'instant — utilisez le champ VMA sur la tuile principale.</p>
+            <div id="vmaResults" style="display: none;">
+                <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.9em;">
+                    <thead>
+                        <tr style="background: #f8f9fa; border-bottom: 2px solid #ff5a36;">
+                            <th style="padding: 10px; text-align: left;">Zone du programme</th>
+                            <th style="padding: 10px; text-align: left;">% VMA</th>
+                            <th style="padding: 10px; text-align: left;">Vitesse</th>
+                            <th style="padding: 10px; text-align: left;">Allure /km</th>
+                            <th style="padding: 10px; text-align: left;">400m</th>
+                            <th style="padding: 10px; text-align: left;">600m</th>
+                            <th style="padding: 10px; text-align: left;">1000m</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vmaTableBody"></tbody>
+                </table>
+                </div>
+                <p style="margin-top: 15px; font-size: 0.88em; color: #7f8c8d;">💡 Ces temps remplacent directement les repères RPE du programme. Ex : pour un fractionné "8×3 min à allure 5K", viser la vitesse/allure de la ligne "Allure 5K" ci-dessus.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="protocolModal" class="modal-overlay" onclick="if(event.target===this) closeModalById('protocolModal')">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModalById('protocolModal')">✕</button>
+            <h2 style="color: #16a085; margin-bottom: 5px; padding-right: 30px;">🏃 Protocole du test VMA — Demi-Cooper</h2>
+            <p style="margin-bottom: 15px; color: #7f8c8d; font-style: italic;">À réaliser en début de programme, puis à renouveler toutes les 3-4 semaines pour ajuster les allures. Non daté volontairement — à caser dans le programme quand c'est pertinent (idéalement à la place d'une séance running facile).</p>
+
+            <div class="intro-grid">
+                <div class="intro-box">
+                    <strong>1. Échauffement — 10 min</strong>
+                    5 min footing très facile (allure conversationnelle), puis 3 min de gammes (montées de genoux, talons-fesses, skipping, fentes marchées, 30s chacune), puis 3 accélérations progressives de 20-30m avec retour marche.
+                </div>
+                <div class="intro-box">
+                    <strong>2. Le test — 6 min à effort maximal</strong>
+                    Départ non explosif (erreur n°1 à éviter). Tenir un rythme le plus régulier possible sur les 6 minutes, avec une petite accélération possible dans la dernière minute si réserve. Terrain plat, ligne droite ou aller-retours.
+                </div>
+                <div class="intro-box">
+                    <strong>3. Retour au calme — 8-10 min</strong>
+                    5 min footing très facile, puis 5 min d'étirements légers.
+                </div>
+            </div>
+
+            <h3 style="color: #14213d; margin: 20px 0 10px; font-size: 1.05em;">⌚ Configuration sur la COROS Apex 2 Pro</h3>
+            <div class="intro-grid">
+                <div class="intro-box">
+                    <strong>Méthode simple</strong>
+                    Lancer une activité "Course à pied" classique. Après l'échauffement, appuyer sur <strong>Lap</strong> au début du test, puis à nouveau sur <strong>Lap</strong> exactement 6 min plus tard (chronométrer avec un minuteur à part). Le récap du lap dans l'app COROS donne directement la distance parcourue.
+                </div>
+                <div class="intro-box">
+                    <strong>Méthode réutilisable (recommandée)</strong>
+                    Dans l'app COROS Training Hub : créer un <strong>Entraînement structuré</strong> avec 3 étapes — Échauffement 10 min (zone libre), Travail 6 min (effort ouvert), Récupération 8 min (zone libre). Synchroniser vers la montre, puis lancer via <strong>Entraînement → Mes séances</strong>. La montre bipe automatiquement aux changements de phase.
+                </div>
+            </div>
+
+            <h3 style="color: #14213d; margin: 20px 0 10px; font-size: 1.05em;">🧮 Calcul du résultat</h3>
+            <p style="background: rgba(22, 160, 133, 0.08); padding: 15px; border-radius: 6px; border-left: 3px solid #16a085;">
+                <strong>VMA (km/h) ≈ distance parcourue (mètres) / 100</strong><br>
+                Exemple : 1400m parcourus en 6 min → VMA ≈ 14 km/h. Reporter cette valeur dans le calculateur d'allures.
+            </p>
+        </div>
+    </div>
+
+    <div id="vmaHistoryModal" class="modal-overlay" onclick="if(event.target===this) closeModalById('vmaHistoryModal')">
+        <div class="modal-box" style="max-width: 700px;">
+            <button class="modal-close" onclick="closeModalById('vmaHistoryModal')">✕</button>
+            <h2 style="color: #8e44ad; margin-bottom: 5px; padding-right: 30px;">📈 Historique & évolution de la VMA</h2>
+            <p style="margin-bottom: 15px; color: #7f8c8d;">Enregistrez chaque test pour suivre la progression de Sara au fil de l'été.</p>
+            <div style="display: flex; gap: 15px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 20px;">
+                <div>
+                    <label style="display:block; font-weight:600; color:#14213d; margin-bottom:5px; font-size:0.9em;">Date du test</label>
+                    <input type="date" id="vmaDateInput" style="padding: 8px 12px; border: 2px solid #8e44ad; border-radius: 6px; font-size: 0.95em;">
+                </div>
+                <div>
+                    <label style="display:block; font-weight:600; color:#14213d; margin-bottom:5px; font-size:0.9em;">Distance parcourue (m)</label>
+                    <input type="number" id="vmaDistanceInput" placeholder="ex: 1400" style="padding: 8px 12px; border: 2px solid #8e44ad; border-radius: 6px; font-size: 0.95em; width: 130px;">
+                </div>
+                <div style="color:#7f8c8d; font-size:0.85em; padding-bottom:10px;">— ou —</div>
+                <div>
+                    <label style="display:block; font-weight:600; color:#14213d; margin-bottom:5px; font-size:0.9em;">VMA directe (km/h)</label>
+                    <input type="number" step="0.1" id="vmaDirectInput" placeholder="ex: 14" style="padding: 8px 12px; border: 2px solid #8e44ad; border-radius: 6px; font-size: 0.95em; width: 110px;">
+                </div>
+                <button onclick="ajouterMesureVMA()" style="padding: 9px 20px; background: #8e44ad; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.95em;">Ajouter la mesure</button>
+            </div>
+
+            <div id="vmaChartContainer" style="margin-bottom: 20px; background: #faf7fc; border-radius: 8px; padding: 15px;">
+                <p style="color:#7f8c8d; font-size:0.85em;">Ajoutez au moins 2 mesures pour voir l'évolution graphique.</p>
+            </div>
+
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.9em;">
+                <thead>
+                    <tr style="background: #f8f9fa; border-bottom: 2px solid #8e44ad;">
+                        <th style="padding: 10px; text-align: left;">Date</th>
+                        <th style="padding: 10px; text-align: left;">Distance</th>
+                        <th style="padding: 10px; text-align: left;">VMA</th>
+                        <th style="padding: 10px; text-align: left;">Évolution</th>
+                        <th style="padding: 10px; text-align: left;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="vmaHistoryBody">
+                    <tr><td colspan="5" style="padding:12px; color:#7f8c8d; text-align:center;">Aucune mesure enregistrée pour l'instant.</td></tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 15px; font-size: 0.85em; color: #7f8c8d;">💡 Cet historique est inclus dans l'export/import du suivi.</p>
+        </div>
+    </div>
+
+    <div id="pdfPrintArea"></div>
+
+    <script>
+        // ===== SYSTÈME DE STOCKAGE PARTAGÉ =====
+        // Fallback localStorage si window.storage n'est pas disponible
+        if (typeof window.storage === 'undefined') {
+            window.storage = {
+                get: async function(key, isShared) {
+                    try {
+                        const value = localStorage.getItem(key);
+                        return { value: value };
+                    } catch (e) {
+                        return { value: null };
+                    }
+                },
+                set: async function(key, value, isShared) {
+                    try {
+                        localStorage.setItem(key, value);
+                    } catch (e) {
+                        console.warn('Erreur localStorage :', e.message);
+                    }
+                }
+            };
+        }
+
+        const programData = [
+            {
+                week: 1,
+                title: "Semaine 1 - Établissement de base",
+                dates: "6-12 juillet",
+                theme: "Adaptation progressive",
+                days: [
+                    {
+                        day: "Lundi 6 juillet",
+                        intensity: "low",
+                        activities: [
+                            { type: "Running", details: "Facile - 20 min, allure de conversation. Focus relâchement neuromusculaire." },
+                            { type: "Renforcement", details: "20 min - Core léger (planches 3×20s, gainage latéral, pont). Jambes (squats 3×10, fentes 2×8)." },
+                            { type: "Coordination pieds", details: "10 min - Jonglages libres (noter le record personnel), touches de balle rapides pied droit/gauche alterné en place, contrôle orienté contre un mur ×20." }
+                        ]
+                    },
+                    {
+                        day: "Mardi 7 juillet",
+                        intensity: "rest",
+                        activities: [
+                            { type: "Repos actif", details: "Balade à vélo décontractée 30-45 min ou natation loisir 30 min." }
+                        ]
+                    },
+                    {
+                        day: "Mercredi 8 juillet",
+                        intensity: "medium",
+                        activities: [
+                            { type: "Nage (élastique)", details: "30 min - Échauffement 5 min souple, puis 4×5 min allure modérée avec 1 min repos entre chaque." },
+                            { type: "Sprints + virages", details: "10 min - 8×6m nagés à fond avec virage/poussée au mur, 20-25s récupération entre chaque. Travail technique de virage." },
+                            { type: "Coordination & agilité", details: "20 min - Échelle d'agilité : pas chassés latéraux 4×10m, in-in-out-out 4×10m, pieds joints avant/arrière 3×10m (récup 30s entre passages). Puis slalom balle au pied entre 6 cônes serrés, 4 aller-retour." }
+                        ]
+                    },
+                    {
+                        day: "Jeudi 9 juillet",
+                        intensity: "low",
+                        activities: [
+                            { type: "Vélo route", details: "Modéré - 40 min en terrain plutôt plat, RPE 5/10. Amélioration endurance de base." },
+                            { type: "Étirements", details: "20 min - Séance complète de flexibilité, maintien 30s par muscle." }
+                        ]
+                    },
+                    {
+                        day: "Vendredi 10 juillet",
+                        intensity: "medium",
+                        activities: [
+                            { type: "Running", details: "Facile-modéré - 25 min avec 4-5 accélérations de 2 min. Initier adaptation anaérobie." },
+                            { type: "Renforcement", details: "20 min - Jambes (squats jump 3×8, step-ups 2×10, deadlifts légers 3×8)." }
+                        ]
+                    },
+                    {
+                        day: "Samedi 11 juillet",
+                        intensity: "high",
+                        activities: [
+                            { type: "Nage (élastique)", details: "30 min - 2×12 min allure progressive (facile → soutenue) avec 2 min repos, puis 3×2 min rapide à fond." },
+                            { type: "Sprints + virages", details: "15 min - 12×6m nagés maximaux avec virage explosif, 25-30s récupération. Finish gainage aquatique : planche flottante 3×20s." },
+                            { type: "Technique ballon", details: "25 min - Conduite de balle en slalom serré entre 8 cônes rapprochés (aller-retour ×6, pied fort puis pied faible). Jonglages en série 3×2 min. Frappes précision sur cible (cerceau ou bouteille) à 8m, 15 tirs." }
+                        ]
+                    },
+                    {
+                        day: "Dimanche 12 juillet",
+                        intensity: "rest",
+                        activities: [
+                            { type: "Repos complet", details: "Récupération active : massage, étirements légers, repos mental. Bien s'hydrater." }
+                        ]
+                    }
+                ]
+            },
+            {
+                week: 2,
+                title: "Semaine 2 - Augmentation de volume",
+                dates: "13-19 juillet",
+                theme: "Renforcement progressif",
+                days: [
+                    {
+                        day: "Lundi 13 juillet",
+                        intensity: "medium",
+                        activities: [
+                            { type: "Running", details: "Modéré - 30 min allure steady, puis 4×2 min à allure marathon avec 1 min facile." },
+                            { type: "Core avancé", details: "20 min - Planches 3×30s, Russian twist 3×12, Dead bug 3×10." }
+                        ]
+                    },
+                    {
+                        day: "Mardi 14 juillet",
+                        intensity: "low",
+                        activities: [
+                            { type: "Vélo route", details: "Facile - 45-50 min en allure conversationnelle, terrain plat à ondulé." }
+                        ]
+                    },
+                    {
+                        day: "Mercredi 15 juillet",
+                        intensity: "high",
+                        activities: [
+                            { type: "Nage fractionné", details: "35 min - 6×5 min allure 'hard' (RPE 7.5/10) avec 1 min 30 repos entre chaque série." },
+                            { type: "Sprints + virages", details: "10 min - 10×6m nagés à fond avec virage rapide, 20s récupération." },
+                            { type: "Coordination & agilité", details: "20 min - Échelle : ickey shuffle 4×10m, hopscotch (marelle) 4×10m. Cônes en éventail : sprint + changement de direction, 6 répétitions. Slalom balle au pied chronométré, 4 passages en battant son temps." }
+                        ]
+                    },
+                    {
+                        day: "Jeudi 16 juillet",
+                        intensity: "rest",
+                        activities: [
+                            { type: "Récupération", details: "Balade vélo très facile 30 min OU natation loisir 30 min, puis étirements." }
+                        ]
+                    },
+                    {
+                        day: "Vendredi 17 juillet",
+                        intensity: "medium",
+                        activities: [
+                            { type: "Running", details: "30 min : 10 min échauffement, 10 min allure soutenue, 6×1 min rapide, 4 min facile." },
+                            { type: "Jambes explosives", details: "20 min - Jump squats 4×8, pistol squats progressifs 3×6, fentes jump 3×8." },
+                            { type: "Technique ballon", details: "15 min - Jonglages en progression (pied, cuisse, tête). Passes courtes contre un mur en 1 touche puis 2 touches, 3×2 min chacune, pied fort et pied faible." }
+                        ]
+                    },
+                    {
+                        day: "Samedi 18 juillet",
+                        intensity: "high",
+                        activities: [
+                            { type: "Vélo route long", details: "Côtes douces - 60 min avec 3 montées progressives (5-7 min chacune, RPE 7-8)." },
+                            { type: "Renforcement jambes", details: "20 min - Squats profonds 3×10, leg press équivalent ou step-ups 2×12, calf raises 3×15." }
+                        ]
+                    },
+                    {
+                        day: "Dimanche 19 juillet",
+                        intensity: "rest",
+                        activities: [
+                            { type: "Repos complet", details: "Journée complète de repos. Étirements doux, massage si possible, bien manger." }
+                        ]
+                    }
+                ]
+            },
+            {
+                week: 3,
+                title: "Semaine 3 - Accent endurance & explosivité",
+                dates: "20-26 juillet",
+                theme: "Développement aéro-anaérobie",
+                days: [
+                    {
+                        day: "Lundi 20 juillet",
+                        intensity: "medium",
+                        activities: [
+                            { type: "Running", details: "35 min : 10 min échauffement, 15 min allure marathon, 5×1 min rapide avec 1 min facile." },
+                            { type: "Core & stabilité", details: "20 min - Planches latérales 3×30s, Bird dog 3×10, Dead bug 3×12." }
+                        ]
+                    },
+                    {
+                        day: "Mardi 21 juillet",
+                        intensity: "low",
+                        activities: [
+                            { type: "Nage loisir", details: "30 min en allure facile, focus respiration et technique de bras, sans contrainte de vitesse." }
+                        ]
+                    },
+                    {
+                        day: "Mercredi 22 juillet",
+                        intensity: "high",
+                        activities: [
+                            { type: "Running fractionné", details: "40 min - 10 min échauffement, 8×3 min à allure 5K avec 1 min 30 récupération" },
+                            { type: "Coordination & agilité", details: "20 min - Échelle : pas croisés latéraux 4×10m, sauts pieds joints avant/latéral 3×10m. Ballon : conduite en zigzag sur cônes avec accélération finale sur les 5 derniers mètres, 6 passages." }
+                        ]
+                    },
+                    {
+                        day: "Jeudi 23 juillet",
+                        intensity: "rest",
+                        activities: [
+                            { type: "Jour de repos active", details: "Balade vélo facile 40 min + massage/automassage + étirements. Bien s'hydrater." }
+                        ]
+                    },
+                    {
+                        day: "Vendredi 24 juillet",
+                        intensity: "medium",
+                        activities: [
+                            { type: "Vélo route", details: "50 min - 2 sections de montées progressives (6-8 min chacune) entrelacées d'allure facile." },
+                            { type: "Jambes & sauts", details: "20 min - Squats jump 4×8, fentes jump 3×8, bound progressif 3×20m." },
+                            { type: "Technique ballon", details: "15 min - Feintes de corps en mouvement (Cruyff, feinte d'épaule, roulette) sur une ligne de 5 cônes, 3 séries. Jonglages pied faible, 3×1 min 30." }
+                        ]
+                    },
+                    {
+                        day: "Samedi 25 juillet",
+                        intensity: "high",
+                        activities: [
+                            { type: "Nage longue", details: "40 min - Endurance aérobie : 2×18 min à allure modérée-soutenue avec 2 min repos entre les deux blocs." },
+                            { type: "Renforcement aquatique", details: "10 min - Squats sautés dans l'eau 3×10, montées de genoux rapides 3×20s, fentes alternées 3×10 (résistance de l'eau)." },
+                            { type: "Renforcement complet", details: "20 min - Squats 3×10, Deadlifts 3×8, Dips ou pompes 3×8, lunges 2×10 jambe." }
+                        ]
+                    },
+                    {
+                        day: "Dimanche 26 juillet",
+                        intensity: "rest",
+                        activities: [
+                            { type: "Repos complet", details: "Récupération mentale et physique. Repos, étirements, alimentation équilibrée riche en protéines." }
+                        ]
+                    }
+                ]
+            },
+            {
+                week: 4,
+                title: "Semaine 4 - Intensité & spécificité football",
+                dates: "27 juillet - 2 août",
+                theme: "Pic d'intensité modérée",
+                days: [
+                    {
+                        day: "Lundi 27 juillet",
+                        intensity: "medium",
+                        activities: [
+                            { type: "Running", details: "35 min : 10 min échauffement, 3×5 min à allure 10K avec 1 min 30 easy" },
+                            { type: "Renforcement explosif", details: "20 min - Burpees 3×8, Jump squats 4×8, Mountain climbers 3×20." },
+                            { type: "Coordination réactive", details: "10 min - Lancer/rattrape d'une balle de tennis contre un mur (temps de réaction), 20 répétitions. Jonglages, record personnel sur 2×2 min." }
+                        ]
+                    },
+                    {
+                        day: "Mardi 28 juillet",
+                        intensity: "low",
+                        activities: [
+                            { type: "Vélo route facile", details: "50 min allure très facile, terrain plat, récupération active." }
+                        ]
+                    },
+                    {
+                        day: "Mercredi 29 juillet",
+                        intensity: "high",
+                        activities: [
+                            { type: "Running fractionné spécifique", details: "45 min - 10×3 min à allure rapide (RPE 8-8.5) avec 90s récupération" },
+                            { type: "Technique & agilité football", details: "25 min - Échelle d'agilité combinée au ballon (dribble à travers les barreaux en gardant la balle collée au pied), 4×10m. Conduite de balle + accélération/décélération sur 15m, 6 répétitions. Frappes en mouvement sur cible, 12 tirs." }
+                        ]
+                    },
+                    {
+                        day: "Jeudi 30 juillet",
+                        intensity: "rest",
+                        activities: [
+                            { type: "Récupération", details: "Nage très douce 30 min + étirements + massage. Focus récupération mentale." }
+                        ]
+                    },
+                    {
+                        day: "Vendredi 31 juillet",
+                        intensity: "high",
+                        activities: [
+                            { type: "Running longue", details: "Tempo run 40 min : 10 min easy, 20 min soutenu (RPE 6.5-7), 10 min easy." },
+                            { type: "Jambes puissance", details: "20 min - Squats profonds 3×8, Deadlifts roumaines 3×10, Leg press 3×12." }
+                        ]
+                    },
+                    {
+                        day: "Samedi 1er août",
+                        intensity: "high",
+                        activities: [
+                            { type: "Nage + simulation match", details: "30 min nage (endurance, RPE 6.5-7), puis 30 min jeu football : matchs 3v3 ou 5v5." },
+                            { type: "Récupération immédiate", details: "Étirements, hydratation, glucides post-effort dans 30 min." }
+                        ]
+                    },
+                    {
+                        day: "Dimanche 2 août",
+                        intensity: "rest",
+                        activities: [
+                            { type: "Repos complet", details: "Jour de repos total. Bien manger, se reposer, préparer mentalement les semaines suivantes." }
+                        ]
+                    }
+                ]
+            },
+            {
+                week: 5,
+                title: "Semaine 5 - Affinement & puissance spécifique",
+                dates: "3-9 août",
+                theme: "Approche rentrée scolaire",
+                days: [
+                    {
+                        day: "Lundi 3 août",
+                        intensity: "medium",
+                        activities: [
+                            { type: "Running", details: "35 min : 10 min easy, 4×4 min à allure 5K (RPE 7.5) avec 1 min 30 récupération" },
+                            { type: "Stabilité & équilibre", details: "20 min - Single leg squats progressifs 3×6, Side plank 3×40s, Glute bridges 3×15." }
+                        ]
+                    },
+                    {
+                        day: "Mardi 4 août",
+                        intensity: "low",
+                        activities: [
+                            { type: "Vélo longue facile", details: "55-60 min allure conversationnelle. Zones plates et ondulées, focus aérobie." }
+                        ]
+                    },
+                    {
+                        day: "Mercredi 5 août",
+                        intensity: "high",
+                        activities: [
+                            { type: "Running vitesse-puissance", details: "40 min - 8×400m rapide (RPE 8.5-9) avec 2 min récupération, finish 2×200m." },
+                            { type: "Technique & agilité football", details: "25 min - Slalom serré entre 10 cônes rapprochés, ballon collé au pied, 6 passages. Échelle : in-in-out-out puis sprint 5m derrière, 4 répétitions. Jonglages contre mur, 3×2 min." }
+                        ]
+                    },
+                    {
+                        day: "Jeudi 6 août",
+                        intensity: "rest",
+                        activities: [
+                            { type: "Jour facile", details: "Nage très douce 25 min + Étirements longs 20 min. Massage si possible." }
+                        ]
+                    },
+                    {
+                        day: "Vendredi 7 août",
+                        intensity: "medium",
+                        activities: [
+                            { type: "Vélo + côtes", details: "50 min avec 4 répétitions de montées de 4 min (RPE 7-8) séparées par descente." },
+                            { type: "Jambes explosives", details: "20 min - Box jumps 4×8, Bound 3×25m, Squat jump 4×8." },
+                            { type: "Coordination pieds", details: "12 min - Passes-contrôles contre un mur, pied fort/faible alterné, 1 touche puis 2 touches, 3×2 min. Feinte de corps + accélération, 5 répétitions." }
+                        ]
+                    },
+                    {
+                        day: "Samedi 8 août",
+                        intensity: "high",
+                        activities: [
+                            { type: "Nage fractionné", details: "35 min - 8×4 min allure hard (RPE 7.5-8) avec 1 min récupération entre chaque série." },
+                            { type: "Sprints + virages", details: "12 min - 12×6m nagés à fond avec virage, 20-30s récupération." },
+                            { type: "Match de football", details: "45 min : jeu complet avec intensité progressive. Ref football ou simul matchs." }
+                        ]
+                    },
+                    {
+                        day: "Dimanche 9 août",
+                        intensity: "rest",
+                        activities: [
+                            { type: "Repos complet", details: "Récupération totale. Massages, étirements longs, alimentation riche en protéines & glucides." }
+                        ]
+                    }
+                ]
+            },
+            {
+                week: 6,
+                title: "Semaine 6 - Consolidation & maintien intensité",
+                dates: "10-16 août",
+                theme: "Préparation dernière ligne droite",
+                days: [
+                    {
+                        day: "Lundi 10 août",
+                        intensity: "medium",
+                        activities: [
+                            { type: "Running", details: "35 min : 5 min easy, 3×6 min allure 10K (RPE 7) avec 1 min 30 récupération, finish 5 min." },
+                            { type: "Core explosif", details: "20 min - Planches explosives 3×12, Med ball slam 3×10, Landmine rotation 3×12 (chaque côté)." },
+                            { type: "Coordination réactive", details: "10 min - Jonglages en enchaînement pied-cuisse-tête, 3×2 min. Réception + contrôle orienté immédiat contre un mur, 20 répétitions." }
+                        ]
+                    },
+                    {
+                        day: "Mardi 11 août",
+                        intensity: "low",
+                        activities: [
+                            { type: "Nage endurance", details: "35 min allure modérée. Focus technique respiration et fluidité du mouvement." }
+                        ]
+                    },
+                    {
+                        day: "Mercredi 12 août",
+                        intensity: "high",
+                        activities: [
+                            { type: "Running long tempo", details: "45 min : 10 min easy, 25 min allure soutenue (RPE 6.5-7), 10 min easy cool-down." },
+                            { type: "Technique & agilité football", details: "25 min - T-drills et L-drills ballon au pied (conduite + changement de direction sur chaque branche). Frappes de précision sur cibles variées, 15 tirs à distances croissantes. Échelle : pieds joints + rotation, 4×10m." }
+                        ]
+                    },
+                    {
+                        day: "Jeudi 13 août",
+                        intensity: "rest",
+                        activities: [
+                            { type: "Récupération active", details: "Balade vélo très facile 40 min ou jogging facile 25 min. Étirements longs après." }
+                        ]
+                    },
+                    {
+                        day: "Vendredi 14 août",
+                        intensity: "medium",
+                        activities: [
+                            { type: "Vélo + force vélo", details: "50 min avec grandes plateaux faible RPM sur 3 sections de 3 min (RPE 7-7.5)." },
+                            { type: "Jambes & equilibre", details: "20 min - Pistol squats 3×5, Step-ups 3×12, Single leg deadlifts 3×8." }
+                        ]
+                    },
+                    {
+                        day: "Samedi 15 août",
+                        intensity: "high",
+                        activities: [
+                            { type: "Running interval court", details: "40 min - 6×600m à allure 5K (RPE 8.5) avec 2 min récupération easy jog." },
+                            { type: "Match football intense", details: "50 min : jeu complet, intensité matchs officiels. Possibilité 7v7 ou 5v5 selon option." }
+                        ]
+                    },
+                    {
+                        day: "Dimanche 16 août",
+                        intensity: "rest",
+                        activities: [
+                            { type: "Repos complet", details: "Journée de récupération. Baignade loisir si envie, massages, alimentation équilibrée, sommeil 9h+." }
+                        ]
+                    }
+                ]
+            },
+            {
+                week: 7,
+                title: "Semaine 7 - Taper & prêt pour la rentrée",
+                dates: "17-21 août",
+                theme: "Dernière semaine allégée",
+                days: [
+                    {
+                        day: "Lundi 17 août",
+                        intensity: "low",
+                        activities: [
+                            { type: "Running facile", details: "20 min allure facile conversationnelle avec 3×1 min accél. légère (RPE 5)." },
+                            { type: "Technique ballon plaisir", details: "10 min - Jonglages libres, petits jeux de passes contre un mur, sans pression de performance. Juste du plaisir avec le ballon." },
+                            { type: "Mobilité", details: "20 min - Étirements complets, foam rolling jambes & dos, respiration contrôlée." }
+                        ]
+                    },
+                    {
+                        day: "Mardi 18 août",
+                        intensity: "low",
+                        activities: [
+                            { type: "Nage récréative", details: "25 min allure très détendue. Jeux aquatiques, relaxation dans l'eau, aucune contrainte de performance." }
+                        ]
+                    },
+                    {
+                        day: "Mercredi 19 août",
+                        intensity: "medium",
+                        activities: [
+                            { type: "Running test", details: "30 min : 10 min easy, 5 min modéré (RPE 6.5), 3 min soutenu (RPE 7), 12 min easy." },
+                            { type: "Renforcement maintenance", details: "15 min - Squats 2×8, Lunges 2×10, Planches 2×30s." },
+                            { type: "Coordination courte", details: "8 min - Échelle d'agilité rythme libre, jonglages détente 2×1 min 30. Pas de charge supplémentaire, juste entretenir les automatismes." }
+                        ]
+                    },
+                    {
+                        day: "Jeudi 20 août",
+                        intensity: "low",
+                        activities: [
+                            { type: "Vélo facile", details: "35 min très facile allure. Détente, profiter de l'effort accumulé." }
+                        ]
+                    },
+                    {
+                        day: "Vendredi 21 août",
+                        intensity: "rest",
+                        activities: [
+                            { type: "Repos final + jeu", details: "Séance de football loisir 30-40 min avec amies. Match amical, plaisir du jeu." },
+                            { type: "Récupération finale", details: "Étirements, massage, repos bien mérité. Préparation mentale pour la rentrée." }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        function createWeekHTML(weekData) {
+            let html = `
+                <div class="week" data-week="${weekData.week}">
+                    <div class="week-header">
+                        <div>
+                            <div class="week-title">${weekData.title}</div>
+                            <div class="week-dates">${weekData.dates}</div>
+                        </div>
+                        <div class="week-theme">🎯 ${weekData.theme}</div>
+                    </div>
+                    <div class="week-content">
+                        <div class="days-grid">
+            `;
+
+            weekData.days.forEach((day, dayIndex) => {
+                let intensityClass = `intensity-${day.intensity}`;
+                if (day.intensity === 'rest') intensityClass = 'rest';
+                
+                let intensityBadge = 'Repos';
+                if (day.intensity === 'low') intensityBadge = 'Facile';
+                if (day.intensity === 'medium') intensityBadge = 'Modéré';
+                if (day.intensity === 'high') intensityBadge = 'Intense';
+
+                html += `
+                    <div class="day-card ${intensityClass}" id="card-${weekData.week}-${dayIndex}" onclick="openSessionModal(${weekData.week}, ${dayIndex})">
+                        <div class="day-header">
+                            ${day.day}
+                            <span class="intensity-badge intensity-${day.intensity}">${intensityBadge}</span>
+                        </div>
+                        <div class="session-status" id="status-${weekData.week}-${dayIndex}"></div>
+                        <div class="day-content">
+                `;
+
+                day.activities.forEach(activity => {
+                    html += `
+                        <div class="training-block">
+                            <div class="training-title">📌 ${activity.type}</div>
+                            <div class="training-details" data-original-text="${activity.details.replace(/"/g, '&quot;')}">
+                                ${activity.details}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Weekly summary
+            const totalHours = (Math.random() * 2 + 6.5).toFixed(1);
+            const sessionsCount = weekData.days.filter(d => d.intensity !== 'rest').length;
+            const restDays = weekData.days.filter(d => d.intensity === 'rest').length;
+
+            html += `
+                        </div>
+                        <div class="weekly-summary">
+                            <h4>📊 Résumé de la semaine ${weekData.week}</h4>
+                            <div class="summary-stats">
+                                <div class="stat">
+                                    <div class="stat-value">${sessionsCount}</div>
+                                    <div class="stat-label">Séances</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">~${totalHours}h</div>
+                                    <div class="stat-label">Volume total</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">${restDays}</div>
+                                    <div class="stat-label">Jours repos</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">${weekData.theme.split(' ').slice(0, 2).join(' ')}</div>
+                                    <div class="stat-label">Focus</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value" id="weekProgressPct-${weekData.week}">0%</div>
+                                    <div class="stat-label">Accomplissement</div>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar-fill" id="weekProgressBar-${weekData.week}"></div>
+                                    </div>
+                                    <div class="progress-bar-detail" id="weekProgressStats-${weekData.week}">0/${sessionsCount} séances</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            return html;
+        }
+
+        function initializeProgram() {
+            const container = document.getElementById('weeksContainer');
+            container.innerHTML = programData.map(week => createWeekHTML(week)).join('');
+        }
+
+        function showAllWeeks() {
+            document.querySelectorAll('.week').forEach(w => w.classList.remove('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function filterWeek(weekNum) {
+            document.querySelectorAll('.week').forEach(w => {
+                w.classList.add('hidden');
+            });
+            document.querySelector(`[data-week="${weekNum}"]`).classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // ===== Modales génériques (protocole VMA, historique VMA) =====
+        function openModalById(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+
+        function closeModalById(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        // ===== Suivi des séances (modale de détail) =====
+        let progressData = {};
+        let vmaHistory = [];
+        let hydrationLog = [];  // Format: { timestamp, amount }
+        const HYDRATION_TARGET_ML = 2500;  // 2.5L objectif journalier
+        let currentVMA = null;  // VMA courante
+        let allureZones = {};  // Zones d'allure calculées { facile, marathon, 10k, 5k, fractionne }
+        let currentModalKey = null;
+        const storageAvailable = typeof window.storage !== 'undefined';
+
+        // Empêche un appel de stockage lent de bloquer indéfiniment le chargement de la page
+        function avecTimeout(promise, ms = 5000) {
+            return Promise.race([
+                promise,
+                new Promise((_, reject) => setTimeout(() => reject(new Error('Délai de stockage dépassé')), ms))
+            ]);
+        }
+
+        function masquerOverlayChargement() {
+            const overlay = document.getElementById('initialLoadOverlay');
+            if (overlay) {
+                overlay.classList.add('hidden');
+                setTimeout(() => overlay.remove(), 350);
+            }
+        }
+
+        // --- Fusion des données pour éviter d'écraser les changements d'un autre appareil ---
+        function mergeProgressData(local, remote) {
+            const merged = { ...(local || {}) };
+            Object.keys(remote || {}).forEach(key => {
+                const remoteEntry = remote[key];
+                const localEntry = merged[key];
+                if (!localEntry) {
+                    merged[key] = remoteEntry;
+                } else {
+                    const remoteTime = remoteEntry.updatedAt || 0;
+                    const localTime = localEntry.updatedAt || 0;
+                    if (remoteTime > localTime) merged[key] = remoteEntry;
+                }
+            });
+            return merged;
+        }
+
+        function mergeArrayById(local, remote, idField) {
+            const map = new Map();
+            (remote || []).forEach(item => map.set(item[idField], item));
+            (local || []).forEach(item => map.set(item[idField], item)); // en cas de conflit, la version locale la plus récente gagne
+            return Array.from(map.values());
+        }
+
+        async function persistProgressData() {
+            if (!storageAvailable) return;
+            try {
+                // Récupérer la version distante et fusionner avant d'écraser (évite de perdre les changements d'un autre appareil)
+                try {
+                    const r = await avecTimeout(window.storage.get('progressData', true), 3000);
+                    if (r && r.value) {
+                        const remote = JSON.parse(r.value);
+                        progressData = mergeProgressData(progressData, remote);
+                    }
+                } catch (e) { /* pas de données distantes, on continue avec les données locales */ }
+                await window.storage.set('progressData', JSON.stringify(progressData), true);
+            } catch (e) {
+                console.warn('Sauvegarde progressData : nouvelle tentative...', e.message);
+                // Nouvelle tentative après un court délai (erreur souvent transitoire)
+                setTimeout(async () => {
+                    try {
+                        await window.storage.set('progressData', JSON.stringify(progressData), true);
+                    } catch (e2) {
+                        console.warn('Sauvegarde progressData toujours en échec (sera retentée au prochain changement).');
+                    }
+                }, 1500);
+            }
+        }
+
+        async function persistVmaHistory() {
+            if (!storageAvailable) return;
+            try {
+                // Fusionner avec les mesures distantes (union par id) pour ne jamais perdre une mesure ajoutée ailleurs
+                try {
+                    const r = await avecTimeout(window.storage.get('vmaHistory', true), 3000);
+                    if (r && r.value) {
+                        const remote = JSON.parse(r.value);
+                        vmaHistory = mergeArrayById(vmaHistory, remote, 'id');
+                        vmaHistory.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+                    }
+                } catch (e) { /* pas de données distantes, on continue avec les données locales */ }
+                await window.storage.set('vmaHistory', JSON.stringify(vmaHistory), true);
+            } catch (e) {
+                console.warn('Sauvegarde vmaHistory : nouvelle tentative...', e.message);
+                setTimeout(async () => {
+                    try {
+                        await window.storage.set('vmaHistory', JSON.stringify(vmaHistory), true);
+                    } catch (e2) {
+                        console.warn('Sauvegarde vmaHistory toujours en échec (sera retentée au prochain changement).');
+                    }
+                }, 1500);
+            }
+        }
+
+        async function chargerDonneesPartagees() {
+            if (!storageAvailable) return;
+            // Charger les deux clés en parallèle, avec une limite de temps pour ne jamais bloquer le démarrage
+            const [pdResult, vhResult] = await Promise.allSettled([
+                avecTimeout(window.storage.get('progressData', true)),
+                avecTimeout(window.storage.get('vmaHistory', true))
+            ]);
+            if (pdResult.status === 'fulfilled' && pdResult.value && pdResult.value.value) {
+                try { progressData = JSON.parse(pdResult.value.value); } catch (e) { /* données invalides, ignorées */ }
+            }
+            if (vhResult.status === 'fulfilled' && vhResult.value && vhResult.value.value) {
+                try { vmaHistory = JSON.parse(vhResult.value.value); } catch (e) { /* données invalides, ignorées */ }
+            }
+            refreshAllStatuses();
+            renderVmaHistory();
+        }
+
+        function openSessionModal(week, dayIndex) {
+            const weekData = programData.find(w => w.week === week);
+            const day = weekData.days[dayIndex];
+            currentModalKey = `${week}-${dayIndex}`;
+
+            let intensityLabel = 'Repos';
+            if (day.intensity === 'low') intensityLabel = 'Facile';
+            if (day.intensity === 'medium') intensityLabel = 'Modéré';
+            if (day.intensity === 'high') intensityLabel = 'Intense';
+
+            const activitiesHtml = day.activities.map((a, activityIndex) => {
+                const actKey = `${currentModalKey}-${activityIndex}`;
+                const saved = progressData[actKey] || progressData[currentModalKey] || {};
+                const difficulty = saved.difficulty || 5;
+                return `
+                <div class="training-block" style="border:1px solid #e9ecef; border-radius:10px; padding:14px 16px; margin-bottom:14px;">
+                    <div class="training-title">📌 ${a.type}</div>
+                    <div class="training-details">${a.details}</div>
+                    <hr style="border:none; border-top:1px solid #e9ecef; margin:14px 0 12px;">
+                    <div style="font-size:0.85em; font-weight:700; color:#14213d; margin-bottom:8px;">✅ Réalisée ?</div>
+                    <div class="modal-options" id="completedOptions-${actKey}" data-activity-key="${actKey}">
+                        <button class="option-btn" data-value="oui" onclick="selectCompletedActivity('${actKey}', 'oui')">Oui</button>
+                        <button class="option-btn" data-value="partiel" onclick="selectCompletedActivity('${actKey}', 'partiel')">Partiellement</button>
+                        <button class="option-btn" data-value="non" onclick="selectCompletedActivity('${actKey}', 'non')">Non</button>
+                    </div>
+                    <div style="font-size:0.85em; font-weight:700; color:#14213d; margin:14px 0 4px;">💪 Difficulté ressentie (RPE)</div>
+                    <input type="range" min="1" max="10" value="${difficulty}" id="difficultySlider-${actKey}" oninput="document.getElementById('difficultyValue-${actKey}').textContent = this.value" style="width:100%;">
+                    <div style="text-align:center; margin-top:3px;">
+                        <span id="difficultyValue-${actKey}" style="font-weight:700; color:#ff5a36; font-size:1.1em;">${difficulty}</span><span style="color:#7f8c8d; font-size:0.85em;">/10</span>
+                    </div>
+                    <div style="font-size:0.85em; font-weight:700; color:#14213d; margin:12px 0 4px;">📝 Commentaire (optionnel)</div>
+                    <textarea id="sessionComment-${actKey}" rows="2" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:6px; font-family:inherit; font-size:0.9em; resize:vertical;" placeholder="Ressenti, douleur, adaptation faite...">${saved.comment || ''}</textarea>
+                </div>
+            `;
+            }).join('');
+
+            const modalContent = `
+                <h2 style="color:#14213d; margin-bottom:5px; padding-right: 30px;">${day.day}</h2>
+                <div style="margin-bottom:20px;">
+                    <span class="intensity-badge intensity-${day.intensity}">${intensityLabel}</span>
+                    <span style="margin-left:10px; color:#7f8c8d; font-size:0.9em;">Semaine ${week} — ${weekData.theme}</span>
+                </div>
+                <div style="margin-bottom:10px;">
+                    ${activitiesHtml || '<p style="color:#7f8c8d;">Journée de repos complet.</p>'}
+                </div>
+                ${day.activities.length > 0 ? '<button onclick="saveSession()" style="margin-top:6px; width:100%; padding:12px; background:#14213d; color:white; border:none; border-radius:6px; font-weight:700; font-size:1em; cursor:pointer;">Enregistrer</button>' : ''}
+            `;
+
+            document.getElementById('modalContent').innerHTML = modalContent;
+            // Appliquer l'état sélectionné pour chaque activité déjà renseignée
+            day.activities.forEach((a, activityIndex) => {
+                const actKey = `${currentModalKey}-${activityIndex}`;
+                const saved = progressData[actKey] || progressData[currentModalKey] || {};
+                selectCompletedActivity(actKey, saved.completed || '', false);
+            });
+            document.getElementById('sessionModal').style.display = 'flex';
+        }
+
+        // Stocke la valeur "réalisée" sélectionnée pour chaque activité de la modale ouverte
+        let selectedActivityValues = {};
+
+        function selectCompletedActivity(actKey, value, remember = true) {
+            if (remember) selectedActivityValues[actKey] = value || null;
+            else selectedActivityValues[actKey] = value || null;
+            const container = document.getElementById(`completedOptions-${actKey}`);
+            if (!container) return;
+            container.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.toggle('option-selected', btn.dataset.value === value);
+            });
+        }
+
+        const recommandations = {
+            hydration: {
+                titre: '💧 Hydratation & Nutrition',
+                contenu: `
+                    <h3 style="color: #14213d; margin-top: 0; margin-bottom: 12px;">Hydratation</h3>
+                    <p style="margin: 0 0 10px 0; line-height: 1.6;">Boire 2-3L d'eau par jour, réparti tout au long de la journée. Augmenter légèrement lors des séances intensives. <strong>Urine claire = bon signe</strong>.</p>
+
+                    <h3 style="color: #14213d; margin-top: 18px; margin-bottom: 12px;">Nutrition</h3>
+                    <ul style="margin: 0 0 10px 0; padding-left: 20px; line-height: 1.8;">
+                        <li><strong>2-3h avant entraînement:</strong> repas complet (féculents + protéines + légumes)</li>
+                        <li><strong>30-60 min avant:</strong> petit goûter léger (banane, barre énergétique, yaourt)</li>
+                        <li><strong>Après l'effort:</strong> collation dans l'heure (fruits + protéines) pour la récupération</li>
+                        <li><strong>Tout au long de l'été:</strong> alimentation riche en fruits, légumes, poisson, œufs, produits laitiers</li>
+                    </ul>
+
+                    <h3 style="color: #e74c3c; margin-top: 18px; margin-bottom: 12px;">À éviter</h3>
+                    <ul style="margin: 0; padding-left: 20px; line-height: 1.8;">
+                        <li><strong>Sodas et boissons sucrées:</strong> trop de sucre rapide, vide nutritionnel</li>
+                        <li><strong>Sucres raffinés en excès:</strong> bonbons, pâtisseries industrielles, biscuits</li>
+                        <li><strong>Gras trans & ultra-transformés:</strong> fast-food, plats tout préparés, beurre industriel (margarine), pâtisseries commerciales — mauvais pour le cœur et l'énergie</li>
+                    </ul>
+                `
+            },
+            sommeil: {
+                titre: '😴 Sommeil',
+                contenu: `
+                    <h3 style="color: #14213d; margin-top: 0; margin-bottom: 12px;">Quantité</h3>
+                    <p style="margin: 0 0 10px 0; line-height: 1.6;">8-9h minimum par nuit (crucial à cet âge pour la croissance et la récupération).</p>
+
+                    <h3 style="color: #14213d; margin-top: 18px; margin-bottom: 12px;">Qualité du sommeil</h3>
+                    <ul style="margin: 0 0 10px 0; padding-left: 20px; line-height: 1.8;">
+                        <li>Coucher et lever réguliers, même le week-end</li>
+                        <li>Éviter écrans 30 min avant de dormir</li>
+                        <li>Chambre sombre, calme, fraîche (16-18°C idéal)</li>
+                        <li>Pas de caféine après 14h</li>
+                    </ul>
+
+                    <h3 style="color: #14213d; margin-top: 18px; margin-bottom: 12px;">Impact</h3>
+                    <p style="margin: 0 0 10px 0; line-height: 1.6;">Le sommeil est aussi important que l'entraînement. C'est pendant le sommeil que les adaptations physiologiques se font. La fatigue musculaire se dissipe aussi lors du repos.</p>
+
+                    <h3 style="color: #e74c3c; margin-top: 18px; margin-bottom: 12px;">Signes de manque</h3>
+                    <p style="margin: 0; line-height: 1.6;">Irritabilité, concentration faible, récupération lente, risque de blessure augmenté</p>
+                `
+            },
+            flexibilite: {
+                titre: '🔄 Flexibilité du programme',
+                contenu: `
+                    <h3 style="color: #14213d; margin-top: 0; margin-bottom: 12px;">Principe</h3>
+                    <p style="margin: 0 0 10px 0; line-height: 1.6;"><strong>Ce programme est un GUIDE, pas une règle figée.</strong> Adapter en fonction de la réalité physique.</p>
+
+                    <h3 style="color: #14213d; margin-top: 18px; margin-bottom: 12px;">Repos supplémentaires si:</h3>
+                    <ul style="margin: 0 0 10px 0; padding-left: 20px; line-height: 1.8;">
+                        <li>Douleur musculaire anormale ou persistante (> 3 jours)</li>
+                        <li>Fatigue générale inhabituelle</li>
+                        <li>Douleur articulaire ou tendinite</li>
+                        <li>Maladie ou grippe</li>
+                        <li>Récupération insuffisante (sommeil perturbé, stress)</li>
+                    </ul>
+
+                    <h3 style="color: #14213d; margin-top: 18px; margin-bottom: 12px;">Changements possibles</h3>
+                    <ul style="margin: 0 0 10px 0; padding-left: 20px; line-height: 1.8;">
+                        <li>Réduire la durée d'une séance si trop fatiguée</li>
+                        <li>Reporter une séance d'intensité vers un autre jour</li>
+                        <li>Remplacer une séance par du repos actif (marche, yoga léger, nage facile)</li>
+                    </ul>
+
+                    <h3 style="color: #e74c3c; margin-top: 18px; margin-bottom: 12px;">Priorité</h3>
+                    <p style="margin: 0; line-height: 1.6;">La santé et le bien-être > la performance immédiate. Une petite pause préventive vaut mieux qu'une grosse blessure.</p>
+                `
+            },
+            intensite: {
+                titre: '📈 Intensité progressive',
+                contenu: `
+                    <h3 style="color: #14213d; margin-top: 0; margin-bottom: 12px;">Adapter à la réalité physique</h3>
+                    <ul style="margin: 0 0 10px 0; padding-left: 20px; line-height: 1.8;">
+                        <li>Ne pas hésiter à réduire l'intensité des 2-3 premières semaines</li>
+                        <li>Évaluer après chaque séance: comment Sara se sent-elle?</li>
+                        <li>La progression est normale, mais pas linéaire</li>
+                    </ul>
+
+                    <h3 style="color: #e74c3c; margin-top: 18px; margin-bottom: 12px;">Signes de surcharge</h3>
+                    <ul style="margin: 0 0 10px 0; padding-left: 20px; line-height: 1.8;">
+                        <li>Baisse de motivation</li>
+                        <li>Augmentation des douleurs</li>
+                        <li>Sommeil perturbé</li>
+                        <li>Performances qui stagnent ou baissent</li>
+                    </ul>
+
+                    <h3 style="color: #14213d; margin-top: 18px; margin-bottom: 12px;">Approche recommandée</h3>
+                    <ul style="margin: 0 0 10px 0; padding-left: 20px; line-height: 1.8;">
+                        <li>Démarrer facile, progresser graduellement</li>
+                        <li>Écouter les signaux du corps</li>
+                        <li>Si une séance est trop dure, réduire la durée ou l'intensité plutôt que d'arrêter</li>
+                        <li><strong>La cohérence (régulier modéré) > les gros efforts isolés</strong></li>
+                    </ul>
+
+                    <h3 style="color: #27ae60; margin-top: 18px; margin-bottom: 12px;">Mentalité</h3>
+                    <p style="margin: 0; line-height: 1.6;">Chaque séance complétée est une victoire, peu importe le niveau.</p>
+                `
+            },
+            suivi: {
+                titre: '📋 Suivi & Ajustements',
+                contenu: `
+                    <h3 style="color: #14213d; margin-top: 0; margin-bottom: 12px;">Quoi noter</h3>
+                    <ul style="margin: 0 0 10px 0; padding-left: 20px; line-height: 1.8;">
+                        <li>Ressenti général (facile, normal, difficile)</li>
+                        <li>Douleurs ou gênes (localisation, intensité)</li>
+                        <li>Fatigue avant/après la séance</li>
+                        <li>Motivation</li>
+                        <li>Conditions: sommeil la veille, météo, repas de la journée</li>
+                        <li>Progressions notées (plus rapide, plus de séries complètes, etc.)</li>
+                    </ul>
+
+                    <h3 style="color: #14213d; margin-top: 18px; margin-bottom: 12px;">Comment noter</h3>
+                    <ul style="margin: 0 0 10px 0; padding-left: 20px; line-height: 1.8;">
+                        <li>Carnet d'entraînement (papier ou app)</li>
+                        <li>Note simple: ⭐ (difficile) → ⭐⭐⭐⭐⭐ (excellent)</li>
+                        <li>Quelques mots clés suffisent</li>
+                    </ul>
+
+                    <h3 style="color: #14213d; margin-top: 18px; margin-bottom: 12px;">Adaptation aux semaines 5-7</h3>
+                    <ul style="margin: 0 0 10px 0; padding-left: 20px; line-height: 1.8;">
+                        <li><strong>Semaine 5:</strong> Évaluer la progression → augmenter durée/intensité si prête</li>
+                        <li><strong>Semaine 6:</strong> Consolider les gains → maintenir ou progresser légèrement</li>
+                        <li><strong>Semaine 7:</strong> Tester la VMA ou augmenter les efforts maximaux si bien récupérée</li>
+                    </ul>
+
+                    <h3 style="color: #27ae60; margin-top: 18px; margin-bottom: 12px;">Règle 80/20</h3>
+                    <p style="margin: 0; line-height: 1.6;">80% des séances faciles-modérées, 20% intensives</p>
+                `
+            },
+            prevention: {
+                titre: '🛡️ Prévention des blessures',
+                contenu: `
+                    <h3 style="color: #14213d; margin-top: 0; margin-bottom: 12px;">Échauffement (10 min avant)</h3>
+                    <ul style="margin: 0 0 10px 0; padding-left: 20px; line-height: 1.8;">
+                        <li>3-5 min cardio léger (jogging, vélo facile, saut à la corde)</li>
+                        <li>Mobilité dynamique: cercles bras, genoux, hanches</li>
+                        <li>Accélérations progressives (jamais partir à fond)</li>
+                        <li>Augmente la température corporelle et prépare les articulations</li>
+                    </ul>
+
+                    <h3 style="color: #14213d; margin-top: 18px; margin-bottom: 12px;">Étirements (10 min après)</h3>
+                    <ul style="margin: 0 0 10px 0; padding-left: 20px; line-height: 1.8;">
+                        <li>Étirer les principaux groupes musculaires sollicités</li>
+                        <li>30-40s par muscle, pas douloureux</li>
+                        <li>Les étirer quand le muscle est chaud = plus efficace</li>
+                        <li>Prévient la rigidité et facilite la récupération</li>
+                    </ul>
+
+                    <h3 style="color: #14213d; margin-top: 18px; margin-bottom: 12px;">Équipement</h3>
+                    <ul style="margin: 0 0 10px 0; padding-left: 20px; line-height: 1.8;">
+                        <li><strong>Running:</strong> Chaussures amorties et stables</li>
+                        <li><strong>Football:</strong> Crampons ou chaussures football (stabilité latérale)</li>
+                        <li>Changer les chaussures de running tous les 600-800 km</li>
+                        <li>Vêtements respirants et confortables</li>
+                    </ul>
+
+                    <h3 style="color: #14213d; margin-top: 18px; margin-bottom: 12px;">Autres mesures</h3>
+                    <ul style="margin: 0 0 10px 0; padding-left: 20px; line-height: 1.8;">
+                        <li>Progressivité dans le kilométrage/intensité (pas +10% par semaine)</li>
+                        <li>Cross-training: varier les activités pour éviter surcharge répétitive</li>
+                        <li>Massage/auto-massage des jambes et pieds après effort</li>
+                        <li>Glaçage si inflammation (15-20 min, max 1-2x par jour)</li>
+                    </ul>
+
+                    <h3 style="color: #e74c3c; margin-top: 18px; margin-bottom: 12px;">⚠️ Signal d'alerte</h3>
+                    <p style="margin: 0; line-height: 1.6;">Douleur aigüe = arrêter immédiatement</p>
+                `
+            }
+        };
+
+        function ouvrirRecommandation(id) {
+            const modal = document.getElementById('recommendationModal');
+            const rec = recommandations[id];
+            if (!rec || !modal) {
+                console.error('Recommandation ou modal non trouvée');
+                return;
+            }
+            document.getElementById('recommendationTitle').textContent = rec.titre;
+            document.getElementById('recommendationDetails').innerHTML = rec.contenu;
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('sessionModal').style.display = 'none';
+            selectedActivityValues = {};
+            currentModalKey = null;
+        }
+
+        async function saveSession() {
+            const weekData = programData.find(w => `${w.week}` === currentModalKey.split('-')[0]);
+            const [weekNumStr, dayIndexStr] = currentModalKey.split('-');
+            const weekNum = parseInt(weekNumStr);
+            const dayIndex = parseInt(dayIndexStr);
+            const day = weekData.days[dayIndex];
+
+            // Vérifier que chaque activité a bien un statut renseigné
+            const activityKeys = day.activities.map((a, i) => `${currentModalKey}-${i}`);
+            const manquant = activityKeys.some(k => !selectedActivityValues[k]);
+            if (manquant) {
+                alert("Merci d'indiquer si chaque activité a été réalisée (Oui / Partiellement / Non).");
+                return;
+            }
+
+            activityKeys.forEach(actKey => {
+                const difficulty = parseInt(document.getElementById(`difficultySlider-${actKey}`).value);
+                const comment = document.getElementById(`sessionComment-${actKey}`).value;
+                progressData[actKey] = { completed: selectedActivityValues[actKey], difficulty, comment, updatedAt: Date.now() };
+            });
+
+            updateCardStatus(currentModalKey, day.activities.length);
+            updateWeekProgress(weekNum);
+            closeModal();
+            await persistProgressData();
+        }
+
+        function calculerProgressionSemaine(week) {
+            const weekData = programData.find(w => w.week === week);
+            if (!weekData) return { total: 0, score: 0, pct: 0 };
+            let total = 0, score = 0;
+            weekData.days.forEach((day, idx) => {
+                if (day.intensity === 'rest' || day.activities.length === 0) return;
+                total++;
+                const entries = getActivityEntries(week, idx, day.activities.length);
+                const aggregateStatus = getDayAggregateStatus(entries, day.activities.length);
+                if (aggregateStatus === 'oui') score += 1;
+                else if (aggregateStatus === 'partiel') score += 0.5;
+            });
+            const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+            return { total, score, pct };
+        }
+
+        function updateWeekProgress(week) {
+            const { total, score, pct } = calculerProgressionSemaine(week);
+            const bar = document.getElementById(`weekProgressBar-${week}`);
+            const pctLabel = document.getElementById(`weekProgressPct-${week}`);
+            const statsLabel = document.getElementById(`weekProgressStats-${week}`);
+            if (!bar) return;
+
+            bar.style.width = `${pct}%`;
+            let color = '#e74c3c';
+            if (pct >= 40) color = '#f39c12';
+            if (pct >= 75) color = '#27ae60';
+            bar.style.background = color;
+
+            if (pctLabel) {
+                pctLabel.textContent = `${pct}%`;
+                pctLabel.style.color = color;
+            }
+            if (statsLabel) {
+                const scoreDisplay = Number.isInteger(score) ? score : score.toFixed(1);
+                statsLabel.textContent = `${scoreDisplay}/${total} séances`;
+            }
+        }
+
+        function updateAllWeekProgress() {
+            programData.forEach(w => updateWeekProgress(w.week));
+        }
+
+        // Récupère les entrées de progression pour chaque activité d'un jour donné
+        function getActivityEntries(week, dayIndex, activitiesCount) {
+            const entries = [];
+            for (let i = 0; i < activitiesCount; i++) {
+                const entry = progressData[`${week}-${dayIndex}-${i}`];
+                if (entry) entries.push(entry);
+            }
+            // Compatibilité avec l'ancien format (une seule entrée par jour, avant la refonte par activité)
+            if (entries.length === 0) {
+                const legacyEntry = progressData[`${week}-${dayIndex}`];
+                if (legacyEntry) {
+                    for (let i = 0; i < activitiesCount; i++) entries.push(legacyEntry);
+                }
+            }
+            return entries;
+        }
+
+        // Calcule un statut agrégé (oui/partiel/non/null) à partir des statuts de chaque activité du jour
+        function getDayAggregateStatus(entries, activitiesCount) {
+            if (entries.length === 0 || activitiesCount === 0) return null;
+            if (entries.length < activitiesCount) return 'partiel'; // certaines activités pas encore renseignées
+            const allOui = entries.every(e => e.completed === 'oui');
+            const allNon = entries.every(e => e.completed === 'non');
+            if (allOui) return 'oui';
+            if (allNon) return 'non';
+            return 'partiel';
+        }
+
+        function updateCardStatus(dayKey, activitiesCount) {
+            const [week, dayIndex] = dayKey.split('-').map(Number);
+            const entries = getActivityEntries(week, dayIndex, activitiesCount);
+            const statusDiv = document.getElementById(`status-${dayKey}`);
+            const card = document.getElementById(`card-${dayKey}`);
+            if (!statusDiv) return;
+
+            const aggregateStatus = getDayAggregateStatus(entries, activitiesCount);
+            if (!aggregateStatus) {
+                statusDiv.innerHTML = '';
+                return;
+            }
+
+            let icon = '⬜', label = 'Non renseigné', color = '#95a5a6';
+            if (aggregateStatus === 'oui') { icon = '✅'; label = 'Réalisée'; color = '#27ae60'; }
+            if (aggregateStatus === 'partiel') { icon = '🟡'; label = 'Partielle'; color = '#f39c12'; }
+            if (aggregateStatus === 'non') { icon = '❌'; label = 'Non réalisée'; color = '#e74c3c'; }
+
+            const avgDifficulty = entries.length > 0
+                ? Math.round(entries.reduce((sum, e) => sum + (e.difficulty || 0), 0) / entries.length)
+                : null;
+            const hasComment = entries.some(e => e.comment && e.comment.trim().length > 0);
+
+            statusDiv.innerHTML = `${icon} <strong>${label}</strong>${avgDifficulty ? ` — Difficulté ${avgDifficulty}/10` : ''}${hasComment ? ' · 💬' : ''}`;
+            statusDiv.style.color = color;
+            if (card) card.style.borderColor = color;
+        }
+
+        function refreshAllStatuses() {
+            programData.forEach(weekData => {
+                weekData.days.forEach((day, dayIndex) => {
+                    if (day.activities.length === 0) return; // jour de repos, rien à agréger
+                    updateCardStatus(`${weekData.week}-${dayIndex}`, day.activities.length);
+                });
+            });
+            updateAllWeekProgress();
+        }
+
+        function exporterSuivi() {
+            const data = { progressData, vmaHistory, hydrationLog };
+            const jsonStr = JSON.stringify(data, null, 2);
+            
+            // Essayer le téléchargement classique
+            try {
+                const blob = new Blob([jsonStr], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'suivi-sara-' + new Date().toISOString().slice(0, 10) + '.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                return;
+            } catch (e) {
+                console.warn('Téléchargement direct impossible, affichage de la modale alternative');
+            }
+            
+            // Fallback : afficher le JSON dans une modale
+            const modal = document.createElement('div');
+            modal.id = 'exportModal';
+            modal.className = 'modal-overlay';
+            modal.style.display = 'flex';
+            modal.innerHTML = `
+                <div class="modal-box">
+                    <button class="modal-close" onclick="document.getElementById('exportModal').remove()">✕</button>
+                    <h2 style="color: #14213d; margin-bottom: 10px;">📥 Export du suivi</h2>
+                    <p style="color: #7f8c8d; margin-bottom: 15px;">Copiez le JSON ci-dessous ou téléchargez-le. Vous pourrez le réimporter plus tard.</p>
+                    <textarea id="exportJsonText" readonly style="width: 100%; height: 300px; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-family: monospace; font-size: 0.85em; resize: vertical;">${jsonStr}</textarea>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button onclick="navigator.clipboard.writeText(document.getElementById('exportJsonText').value); alert('JSON copié !'); document.getElementById('exportModal').remove();" style="flex: 1; padding: 10px; background: #14213d; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">📋 Copier</button>
+                        <button onclick="const data = document.getElementById('exportJsonText').value; const blob = new Blob([data], {type: 'application/json'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'suivi-sara-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); URL.revokeObjectURL(url); alert('Fichier téléchargé !'); document.getElementById('exportModal').remove();" style="flex: 1; padding: 10px; background: #27ae60; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">⬇️ Télécharger</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
+        }
+
+        function exporterGoogleSheets() {
+            // Construire les données au format CSV d'abord
+            let csv = 'Semaine,Jour,Intensité,Réalisée,Difficulté (RPE),Commentaire\n';
+            
+            programData.forEach(weekData => {
+                weekData.days.forEach((day, dayIndex) => {
+                    const key = weekData.week + '-' + dayIndex;
+                    const saved = progressData[key];
+                    const completed = saved ? saved.completed : 'Non renseignée';
+                    const difficulty = saved ? saved.difficulty : '';
+                    const comment = saved ? (saved.comment || '').replace(/"/g, '""') : '';
+                    const intensity = day.intensity === 'rest' ? 'Repos' : 
+                                     day.intensity === 'low' ? 'Facile' :
+                                     day.intensity === 'medium' ? 'Modéré' : 'Intense';
+                    
+                    csv += `"S${weekData.week}","${day.day}","${intensity}","${completed}","${difficulty}","${comment}"\n`;
+                });
+            });
+            
+            // Ajouter le récapitulatif VMA
+            csv += '\n\nHistorique VMA\nDate,Distance (m),VMA (km/h),Évolution\n';
+            vmaHistory.forEach((entry, i) => {
+                const prev = i > 0 ? vmaHistory[i-1] : null;
+                let evo = '';
+                if (prev) {
+                    const diff = entry.vma - prev.vma;
+                    evo = (diff >= 0 ? '+' : '') + diff.toFixed(1) + ' km/h';
+                }
+                csv += `"${entry.date}","${entry.distance || ''}","${entry.vma}","${evo}"\n`;
+            });
+            
+            // Google Sheets via lien d'import CSV
+            const encodedCsv = encodeURIComponent(csv);
+            const googleSheetsUrl = `https://docs.google.com/spreadsheets/create?title=Suivi_Sara_${new Date().toISOString().slice(0, 10)}`;
+            
+            // Afficher une modale avec instructions
+            const modal = document.createElement('div');
+            modal.id = 'gsheetsModal';
+            modal.className = 'modal-overlay';
+            modal.style.display = 'flex';
+            modal.innerHTML = `
+                <div class="modal-box">
+                    <button class="modal-close" onclick="document.getElementById('gsheetsModal').remove()">✕</button>
+                    <h2 style="color: #14213d; margin-bottom: 10px;">📊 Créer Google Sheet</h2>
+                    <p style="color: #7f8c8d; margin-bottom: 15px;">1️⃣ Cliquez sur le bouton ci-dessous pour créer une nouvelle feuille Google</p>
+                    <p style="color: #7f8c8d; margin-bottom: 15px; font-size: 0.9em;">2️⃣ Copiez le CSV ci-dessous</p>
+                    <p style="color: #7f8c8d; margin-bottom: 15px; font-size: 0.9em;">3️⃣ Dans la feuille Google, allez à Fichier → Importer → Coller ou télécharger</p>
+                    <textarea id="gsheetsText" readonly style="width: 100%; height: 250px; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-family: monospace; font-size: 0.8em; resize: vertical;">${csv}</textarea>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button id="gsheetsOpenBtn" style="flex: 1; padding: 10px; background: #1f73e6; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">📋 Ouvrir Google Sheets</button>
+                        <button id="gsheetsCopyBtn" style="flex: 1; padding: 10px; background: #14213d; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">📌 Copier CSV</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
+            
+            // Ajouter les event listeners après le rendu
+            document.getElementById('gsheetsOpenBtn').onclick = () => {
+                window.open(googleSheetsUrl, '_blank');
+                alert('Une nouvelle feuille Google va souvrir. Copiez le CSV pour limporter.');
+            };
+            document.getElementById('gsheetsCopyBtn').onclick = () => {
+                navigator.clipboard.writeText(document.getElementById('gsheetsText').value);
+                alert('CSV copié - prêt à coller dans Google Sheets !');
+            };
+        }
+
+        function exporterPDF() {
+            let html = "<h1>📋 Suivi Sara - Programme d'Athlétisation Estival</h1>";
+            html += '<p style="text-align: center; color: #7f8c8d; margin-bottom: 20px;">Généré le ' + new Date().toLocaleDateString('fr-FR') + '</p>';
+
+            // Résumé par semaine
+            html += '<h2>📊 Résumé par semaine</h2>';
+            html += '<table><thead><tr><th>Semaine</th><th>Thème</th><th>Séances</th><th>Réalisées</th><th>Accomplissement</th></tr></thead><tbody>';
+
+            programData.forEach(weekData => {
+                const sessionsCount = weekData.days.filter(d => d.intensity !== 'rest' && d.activities.length > 0).length;
+                let completed = 0;
+                weekData.days.forEach((day, idx) => {
+                    if (day.activities.length === 0) return;
+                    const entries = getActivityEntries(weekData.week, idx, day.activities.length);
+                    const status = getDayAggregateStatus(entries, day.activities.length);
+                    if (status === 'oui') completed += 1;
+                    else if (status === 'partiel') completed += 0.5;
+                });
+                const pct = sessionsCount > 0 ? Math.round((completed / sessionsCount) * 100) : 0;
+                html += `<tr><td>S${weekData.week}</td><td>${weekData.theme}</td><td>${sessionsCount}</td><td>${completed.toFixed(1)}</td><td>${pct}%</td></tr>`;
+            });
+
+            html += '</tbody></table>';
+
+            // Détails par semaine
+            programData.forEach(weekData => {
+                html += `<div class="week-section"><h2>Semaine ${weekData.week} - ${weekData.theme}</h2>`;
+                html += '<table><thead><tr><th>Jour</th><th>Intensité</th><th>Réalisée</th><th>Difficulté</th><th>Notes</th></tr></thead><tbody>';
+
+                weekData.days.forEach((day, dayIndex) => {
+                    const intensityLabel = day.intensity === 'rest' ? 'Repos' :
+                                          day.intensity === 'low' ? 'Facile' :
+                                          day.intensity === 'medium' ? 'Modéré' : 'Intense';
+
+                    if (day.activities.length === 0) {
+                        html += `<tr><td>${day.day}</td><td>${intensityLabel}</td><td colspan="3">—</td></tr>`;
+                        return;
+                    }
+
+                    day.activities.forEach((activity, activityIndex) => {
+                        const saved = progressData[`${weekData.week}-${dayIndex}-${activityIndex}`];
+                        const completed = saved ? saved.completed : '—';
+                        const difficulty = saved ? saved.difficulty + '/10' : '—';
+                        const comment = saved && saved.comment ? saved.comment : '—';
+                        const dayLabel = activityIndex === 0 ? day.day : '';
+                        const intensityCell = activityIndex === 0 ? intensityLabel : '';
+                        html += `<tr><td>${dayLabel}</td><td>${intensityCell}</td><td>${activity.type} : ${completed}</td><td>${difficulty}</td><td style="font-size: 10px;">${comment}</td></tr>`;
+                    });
+                });
+
+                html += '</tbody></table></div>';
+            });
+
+            // Historique VMA
+            if (vmaHistory.length > 0) {
+                html += '<h2>📈 Historique VMA</h2>';
+                html += '<table><thead><tr><th>Date</th><th>Distance (m)</th><th>VMA (km/h)</th><th>Évolution</th></tr></thead><tbody>';
+
+                vmaHistory.forEach((entry, i) => {
+                    const prev = i > 0 ? vmaHistory[i-1] : null;
+                    let evo = '—';
+                    if (prev) {
+                        const diff = entry.vma - prev.vma;
+                        evo = (diff >= 0 ? '+' : '') + diff.toFixed(1) + ' km/h';
+                    }
+                    html += `<tr><td>${entry.date}</td><td>${entry.distance || '—'}</td><td>${entry.vma}</td><td>${evo}</td></tr>`;
+                });
+
+                html += '</tbody></table>';
+            }
+
+            // Construire un fichier HTML autonome et le télécharger (méthode fiable, comme l'export JSON)
+            const fullDoc = `<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Suivi Sara - Programme d'Athlétisation Estival</title>
+<style>
+    body { font-family: Arial, sans-serif; color: #14213d; line-height: 1.5; max-width: 900px; margin: 0 auto; padding: 20px; }
+    h1 { color: #ff5a36; font-size: 24px; text-align: center; margin-bottom: 5px; }
+    h2 { color: #14213d; font-size: 16px; margin-top: 20px; margin-bottom: 10px; border-bottom: 2px solid #ff5a36; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 15px; font-size: 13px; }
+    th { background: #f7f8fa; padding: 6px; text-align: left; border-bottom: 1px solid #ddd; font-weight: bold; }
+    td { padding: 6px; border-bottom: 1px solid #eee; }
+    tr:nth-child(even) { background: #f9f9f9; }
+    .week-section { page-break-inside: avoid; margin-bottom: 20px; }
+    .print-hint { text-align: center; margin: 0 0 25px; padding: 14px; background: #eaf5ff; border-radius: 8px; font-size: 14px; color: #14213d; }
+    @media print { .print-hint { display: none; } }
+</style>
+</head>
+<body>
+<div class="print-hint">💡 Pour obtenir un PDF : utilisez <strong>Ctrl+P</strong> (ou Cmd+P sur Mac) puis choisissez <strong>"Enregistrer en PDF"</strong> comme imprimante.</div>
+${html}
+</body>
+</html>`;
+
+            try {
+                const blob = new Blob([fullDoc], { type: 'text/html' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'suivi-sara-' + new Date().toISOString().slice(0, 10) + '.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                alert('Le rapport a été téléchargé (fichier .html). Ouvrez-le dans votre navigateur, puis faites Ctrl/Cmd+P → "Enregistrer en PDF" pour obtenir le PDF final.');
+            } catch (e) {
+                alert("Le téléchargement a échoué : " + e.message);
+            }
+        }
+
+        function toggleNightMode() {
+            document.body.classList.toggle('dark-mode');
+            const isNightMode = document.body.classList.contains('dark-mode');
+            const btn = document.getElementById('nightModeToggle');
+            if (btn) btn.textContent = isNightMode ? '☀️' : '🌙';
+            
+            // Persister le choix en local (indépendant du stockage partagé)
+            try {
+                localStorage.setItem('nightMode', isNightMode ? 'true' : 'false');
+            } catch (e) {
+                console.debug('Impossible de sauvegarder le mode nuit');
+            }
+        }
+
+        function loadNightModePreference() {
+            try {
+                const savedMode = localStorage.getItem('nightMode');
+                if (savedMode === 'true') {
+                    document.body.classList.add('dark-mode');
+                    const btn = document.getElementById('nightModeToggle');
+                    if (btn) btn.textContent = '☀️';
+                }
+            } catch (e) {
+                console.debug('Impossible de charger la préférence de mode nuit');
+            }
+        }
+
+        function getHydrationDateKey() {
+            return new Date().toISOString().slice(0, 10);
+        }
+
+        function getTodayHydration() {
+            const today = getHydrationDateKey();
+            return hydrationLog.filter(entry => entry.date === today);
+        }
+
+        function getTodayHydrationTotal() {
+            return getTodayHydration().reduce((sum, entry) => sum + entry.amount, 0);
+        }
+
+        function updateHydrationDisplay() {
+            const todayTotal = getTodayHydrationTotal();
+            const pctOfTarget = Math.round((todayTotal / HYDRATION_TARGET_ML) * 100);
+            
+            // Mettre à jour la tuile
+            document.getElementById('hydrationTodayLabel').textContent = `Aujourd'hui : ${todayTotal} ml`;
+            document.getElementById('hydrationTodayPct').textContent = `${pctOfTarget}%`;
+            const barWidth = Math.min(pctOfTarget, 100);
+            document.getElementById('hydrationProgressBar').style.width = `${barWidth}%`;
+            
+            // Mettre à jour la modale
+            const modalLabel = document.getElementById('hydrationModalTodayLabel');
+            const modalPct = document.getElementById('hydrationModalTodayPct');
+            if (modalLabel) modalLabel.textContent = `${todayTotal} ml`;
+            if (modalPct) modalPct.textContent = `${pctOfTarget}% de l'objectif`;
+            const modalBar = document.getElementById('hydrationModalProgressBar');
+            if (modalBar) modalBar.style.width = `${barWidth}%`;
+            
+            // Mettre à jour le tableau historique
+            renderHydrationLog();
+        }
+
+        function renderHydrationLog() {
+            const today = getTodayHydration();
+            const tbody = document.getElementById('hydrationLogBody');
+            if (!tbody) return;
+            
+            if (today.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" style="padding:12px; color:#7f8c8d; text-align:center;">Aucune entrée aujourd\'hui.</td></tr>';
+                return;
+            }
+            
+            let html = '';
+            today.forEach((entry, i) => {
+                const time = new Date(entry.timestamp).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+                html += `<tr><td style="padding:8px;">${time}</td><td style="padding:8px;"><strong>${entry.amount} ml</strong></td><td style="padding:8px;"><button onclick="supprimerHydratation(${entry.timestamp})" style="padding:4px 8px; font-size:0.8em; border:1px solid #e74c3c; background:white; color:#e74c3c; border-radius:4px; cursor:pointer;">✕</button></td></tr>`;
+            });
+            tbody.innerHTML = html;
+        }
+
+        function ajouterHydratation(ml) {
+            const today = getHydrationDateKey();
+            hydrationLog.push({
+                date: today,
+                timestamp: Date.now(),
+                amount: ml
+            });
+            updateHydrationDisplay();
+            persistHydrationLog();
+        }
+
+        function ajouterHydratationCustom() {
+            const input = document.getElementById('hydrationCustomInput');
+            const ml = parseInt(input.value);
+            if (isNaN(ml) || ml <= 0) {
+                alert('Veuillez entrer une quantité en ml.');
+                return;
+            }
+            ajouterHydratation(ml);
+            input.value = '';
+        }
+
+        function supprimerHydratation(timestamp) {
+            hydrationLog = hydrationLog.filter(entry => entry.timestamp !== timestamp);
+            updateHydrationDisplay();
+            persistHydrationLog();
+        }
+
+        function reinitialiserHydratationJour() {
+            if (confirm('Êtes-vous sûr ? Cela supprimera tout le suivi d\'hydratation d\'aujourd\'hui.')) {
+                const today = getHydrationDateKey();
+                hydrationLog = hydrationLog.filter(entry => entry.date !== today);
+                updateHydrationDisplay();
+                persistHydrationLog();
+            }
+        }
+
+        async function persistHydrationLog() {
+            if (!storageAvailable) return;
+            try {
+                // Fusionner avec les entrées distantes (union par timestamp) pour ne jamais perdre une entrée ajoutée ailleurs
+                try {
+                    const r = await avecTimeout(window.storage.get('hydrationLog', true), 3000);
+                    if (r && r.value) {
+                        const remote = JSON.parse(r.value);
+                        hydrationLog = mergeArrayById(hydrationLog, remote, 'timestamp');
+                    }
+                } catch (e) { /* pas de données distantes, on continue avec les données locales */ }
+                await window.storage.set('hydrationLog', JSON.stringify(hydrationLog), true);
+            } catch (e) {
+                console.warn('Sauvegarde hydrationLog : nouvelle tentative...', e.message);
+                setTimeout(async () => {
+                    try {
+                        await window.storage.set('hydrationLog', JSON.stringify(hydrationLog), true);
+                    } catch (e2) {
+                        console.warn('Sauvegarde hydrationLog toujours en échec (sera retentée au prochain changement).');
+                    }
+                }, 1500);
+            }
+        }
+
+        async function persistCurrentVMA() {
+            if (!storageAvailable) return;
+            try {
+                await window.storage.set('currentVMA', currentVMA ? currentVMA.toString() : '', true);
+            } catch (e) {
+                console.warn('Sauvegarde currentVMA échouée :', e.message);
+            }
+        }
+
+        async function chargerCurrentVMA() {
+            if (!storageAvailable) return;
+            try {
+                const result = await avecTimeout(window.storage.get('currentVMA', true));
+                if (result && result.value) {
+                    const vma = parseFloat(result.value);
+                    if (!isNaN(vma) && vma > 0) {
+                        currentVMA = vma;
+                    }
+                }
+            } catch (e) {
+                console.debug('Chargement currentVMA ignoré (clé inexistante ou timeout)');
+            }
+        }
+
+        function restaurerVMAActuelle() {
+            if (vmaHistory.length > 0) {
+                // Récupérer la dernière VMA de l'historique
+                const lastVMA = vmaHistory[vmaHistory.length - 1].vma;
+                currentVMA = lastVMA;
+
+                // Afficher immédiatement la VMA sur la tuile
+                afficherVMAActuelle();
+
+                // Recalculer les zones
+                allureZones = {
+                    facile: { speed: lastVMA * 0.65, label: 'Facile' },
+                    marathon: { speed: lastVMA * 0.75, label: 'Marathon' },
+                    '10k': { speed: lastVMA * 0.87, label: '10K' },
+                    '5k': { speed: lastVMA * 0.93, label: '5K' },
+                    fractionne: { speed: lastVMA * 1.05, label: 'Fractionné' }
+                };
+
+                // Mettre à jour l'affichage des séances
+                mettreAJourAlludesSeances();
+
+                // Synchroniser le calculateur avec la dernière VMA
+                const vmaInput = document.getElementById('vmaInputQuick');
+                if (vmaInput) {
+                    vmaInput.value = lastVMA;
+                }
+
+                // Déclencher le calcul des allures
+                setTimeout(() => {
+                    calculerAllures();
+                }, 100);
+            }
+        }
+
+        function afficherVMAActuelle() {
+            const display = document.getElementById('vmaCurrentValue');
+            if (display) {
+                display.textContent = currentVMA ? currentVMA.toFixed(1) : '—';
+            }
+        }
+
+        async function chargerHydrationLog() {
+            if (!storageAvailable) {
+                updateHydrationDisplay();
+                return;
+            }
+            try {
+                const result = await avecTimeout(window.storage.get('hydrationLog', true));
+                if (result && result.value) {
+                    try {
+                        hydrationLog = JSON.parse(result.value);
+                    } catch (parseErr) {
+                        console.warn('Données hydrationLog invalides, réinitialisation');
+                        hydrationLog = [];
+                    }
+                }
+            } catch (e) {
+                // Silencieusement ignorer les erreurs de stockage au chargement (clé inexistante, timeout, etc.)
+                console.debug('Chargement hydrationLog ignoré (stockage non disponible, lent ou clé inexistante)');
+            }
+            updateHydrationDisplay();
+        }
+
+        async function importerSuivi(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (imported.progressData || imported.vmaHistory || imported.hydrationLog) {
+                        progressData = imported.progressData || {};
+                        vmaHistory = imported.vmaHistory || [];
+                        hydrationLog = imported.hydrationLog || [];
+                    } else {
+                        // Compatibilité avec un ancien export (progressData seul, sans vmaHistory/hydrationLog)
+                        progressData = imported;
+                        vmaHistory = [];
+                        hydrationLog = [];
+                    }
+                    refreshAllStatuses();
+                    renderVmaHistory();
+                    updateHydrationDisplay();
+                    // Sauvegarder immédiatement dans le stockage partagé, sinon les données
+                    // importées ne survivraient pas à un rafraîchissement de la page
+                    await persistProgressData();
+                    await persistVmaHistory();
+                    await persistHydrationLog();
+                    alert('Suivi importé et sauvegardé avec succès !');
+                } catch (err) {
+                    alert("Erreur : fichier invalide.");
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // ===== Historique & évolution VMA =====
+        async function ajouterMesureVMA() {
+            const dateInput = document.getElementById('vmaDateInput').value;
+            const distanceInput = document.getElementById('vmaDistanceInput').value;
+            const directVmaInput = document.getElementById('vmaDirectInput').value;
+
+            if (!dateInput) {
+                alert('Merci de renseigner une date pour ce test.');
+                return;
+            }
+
+            let vma, distance = null;
+            if (distanceInput) {
+                distance = parseFloat(distanceInput);
+                vma = Math.round((distance / 100) * 10) / 10;
+            } else if (directVmaInput) {
+                vma = parseFloat(directVmaInput);
+            } else {
+                alert('Renseignez soit la distance parcourue, soit directement la VMA.');
+                return;
+            }
+
+            vmaHistory.push({ id: Date.now(), date: dateInput, distance, vma });
+            document.getElementById('vmaDateInput').value = '';
+            document.getElementById('vmaDistanceInput').value = '';
+            document.getElementById('vmaDirectInput').value = '';
+            renderVmaHistory();
+            renderVmaChart();
+            await persistVmaHistory();
+            restaurerVMAActuelle();
+            updateVmaCalcTeaser(vma);
+        }
+
+        async function supprimerMesureVMA(id) {
+            vmaHistory = vmaHistory.filter(e => e.id !== id);
+            renderVmaHistory();
+            renderVmaChart();
+            await persistVmaHistory();
+            restaurerVMAActuelle();
+        }
+
+        function utiliserVMA(value) {
+            document.getElementById('vmaInputQuick').value = value;
+            currentVMA = parseFloat(value);
+            afficherVMAActuelle();
+            persistCurrentVMA();
+            calculerAllures();
+            closeModalById('vmaHistoryModal');
+            openModalById('vmaCalculatorModal');
+        }
+
+        function formatDateCourt(dateStr) {
+            const [y, m, d] = dateStr.split('-');
+            return `${d}/${m}`;
+        }
+
+        function renderVmaHistory() {
+            renderVmaTable();
+            renderVmaChart();
+            renderVmaTeaser();
+        }
+
+        function renderVmaTeaser() {
+            const teaser = document.getElementById('vmaHistoryTeaser');
+            if (!teaser) return;
+            if (vmaHistory.length === 0) {
+                teaser.textContent = 'Cliquez pour enregistrer un nouveau test ou consulter la progression de Sara.';
+                return;
+            }
+            const sorted = [...vmaHistory].sort((a, b) => new Date(a.date) - new Date(b.date));
+            const latest = sorted[sorted.length - 1];
+            const first = sorted[0];
+            const diff = latest.vma - first.vma;
+            const sign = diff >= 0 ? '+' : '';
+            teaser.innerHTML = `${sorted.length} test${sorted.length > 1 ? 's' : ''} enregistré${sorted.length > 1 ? 's' : ''} · Dernière VMA : <strong style="color:#8e44ad;">${latest.vma} km/h</strong>${sorted.length > 1 ? ` · Évolution : <strong style="color:${diff >= 0 ? '#27ae60' : '#e74c3c'};">${sign}${diff.toFixed(1)} km/h</strong>` : ''}`;
+        }
+
+        function renderVmaTable() {
+            const tbody = document.getElementById('vmaHistoryBody');
+            const sorted = [...vmaHistory].sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            if (sorted.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="padding:12px; color:#7f8c8d; text-align:center;">Aucune mesure enregistrée pour l\'instant.</td></tr>';
+                return;
+            }
+
+            let rows = '';
+            sorted.forEach((entry, i) => {
+                const prev = sorted[i - 1];
+                let evolution = '—';
+                if (prev) {
+                    const diff = entry.vma - prev.vma;
+                    const pct = ((diff / prev.vma) * 100).toFixed(1);
+                    const sign = diff >= 0 ? '+' : '';
+                    const color = diff >= 0 ? '#27ae60' : '#e74c3c';
+                    evolution = `<span style="color:${color}; font-weight:700;">${sign}${diff.toFixed(1)} km/h (${sign}${pct}%)</span>`;
+                }
+                rows += `
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 8px;">${formatDateCourt(entry.date)}</td>
+                        <td style="padding: 8px;">${entry.distance ? entry.distance + ' m' : '—'}</td>
+                        <td style="padding: 8px; font-weight: 700; color: #14213d;">${entry.vma} km/h</td>
+                        <td style="padding: 8px;">${evolution}</td>
+                        <td style="padding: 8px; white-space: nowrap;">
+                            <button onclick="utiliserVMA('${entry.vma}')" style="padding: 4px 10px; font-size: 0.8em; border: 1px solid #ff5a36; background: white; color: #ff5a36; border-radius: 4px; cursor: pointer;">Utiliser</button>
+                            <button onclick="supprimerMesureVMA(${entry.id})" style="padding: 4px 8px; font-size: 0.8em; border: 1px solid #e74c3c; background: white; color: #e74c3c; border-radius: 4px; cursor: pointer; margin-left: 4px;">✕</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = rows;
+        }
+
+        function renderVmaChart() {
+            const container = document.getElementById('vmaChartContainer');
+            if (vmaHistory.length < 2) {
+                container.innerHTML = '<p style="color:#7f8c8d; font-size:0.85em;">Ajoutez au moins 2 mesures pour voir l\'évolution graphique.</p>';
+                return;
+            }
+
+            const sorted = [...vmaHistory].sort((a, b) => new Date(a.date) - new Date(b.date));
+            const values = sorted.map(d => d.vma);
+            const min = Math.min(...values) - 0.5;
+            const max = Math.max(...values) + 0.5;
+            const w = 640, h = 200, padding = 40;
+
+            const points = sorted.map((d, i) => {
+                const x = padding + (i * (w - 2 * padding) / (sorted.length - 1 || 1));
+                const y = h - padding - ((d.vma - min) / (max - min)) * (h - 2 * padding);
+                return { x, y, ...d };
+            });
+
+            const polyline = points.map(p => `${p.x},${p.y}`).join(' ');
+            const markers = points.map(p => `
+                <circle cx="${p.x}" cy="${p.y}" r="5" fill="#8e44ad" stroke="white" stroke-width="1.5" />
+                <text x="${p.x}" y="${p.y - 12}" font-size="12" text-anchor="middle" fill="#14213d" font-weight="700">${p.vma}</text>
+                <text x="${p.x}" y="${h - padding + 18}" font-size="10" text-anchor="middle" fill="#7f8c8d">${formatDateCourt(p.date)}</text>
+            `).join('');
+
+            container.innerHTML = `
+                <svg viewBox="0 0 ${w} ${h}" style="width: 100%; height: auto; max-height: 220px;">
+                    <polyline points="${polyline}" fill="none" stroke="#8e44ad" stroke-width="2.5" />
+                    ${markers}
+                </svg>
+            `;
+        }
+
+        function sauvegarderVMA() {
+            const vma = parseFloat(document.getElementById('vmaInputQuick').value);
+            if (!vma || vma <= 0) {
+                alert("Merci d'entrer une VMA valide (ex : 12.5).");
+                return;
+            }
+            currentVMA = vma;
+            afficherVMAActuelle();
+            persistCurrentVMA();
+            calculerAllures();
+            // Afficher le tableau des allures
+            openModalById('vmaCalculatorModal');
+        }
+
+        function calculerAllures() {
+            const vma = parseFloat(document.getElementById('vmaInputQuick').value);
+            if (!vma || vma <= 0) {
+                alert("Merci d'entrer une VMA valide (ex : 12.5).");
+                return;
+            }
+
+            const zones = [
+                { label: "Facile / conversationnelle", pct: 0.65 },
+                { label: "Modérée (allure marathon)", pct: 0.75 },
+                { label: "Seuil (allure 10K)", pct: 0.87 },
+                { label: "Soutenue (allure 5K)", pct: 0.93 },
+                { label: "Fractionné court (VMA)", pct: 1.05 }
+            ];
+
+            function formatPace(minPerKm) {
+                const min = Math.floor(minPerKm);
+                const sec = Math.round((minPerKm - min) * 60);
+                return `${min}'${sec.toString().padStart(2, '0')}"`;
+            }
+
+            function formatTime(minutes) {
+                const totalSec = Math.round(minutes * 60);
+                const min = Math.floor(totalSec / 60);
+                const sec = totalSec % 60;
+                return min > 0 ? `${min}'${sec.toString().padStart(2, '0')}"` : `${sec}s`;
+            }
+
+            let rows = '';
+            zones.forEach(zone => {
+                const speed = vma * zone.pct;
+                const paceMinPerKm = 60 / speed;
+                const time400 = paceMinPerKm * 0.4;
+                const time600 = paceMinPerKm * 0.6;
+                const time1000 = paceMinPerKm * 1;
+
+                rows += `
+                    <tr style="border-bottom: 1px solid #e9ecef;">
+                        <td style="padding: 10px; font-weight: 600; color: #14213d;">${zone.label}</td>
+                        <td style="padding: 10px;">${Math.round(zone.pct * 100)}%</td>
+                        <td style="padding: 10px;">${speed.toFixed(1)} km/h</td>
+                        <td style="padding: 10px;">${formatPace(paceMinPerKm)}/km</td>
+                        <td style="padding: 10px;">${formatTime(time400)}</td>
+                        <td style="padding: 10px;">${formatTime(time600)}</td>
+                        <td style="padding: 10px;">${formatTime(time1000)}</td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('vmaTableBody').innerHTML = rows;
+            document.getElementById('vmaResults').style.display = 'block';
+            const emptyMsg = document.getElementById('vmaResultsEmpty');
+            if (emptyMsg) emptyMsg.style.display = 'none';
+            updateVmaCalcTeaser(vma);
+            
+            // Stocker la VMA courante et les zones pour mise à jour dynamique des séances
+            currentVMA = vma;
+            allureZones = {
+                facile: { speed: vma * 0.65, label: 'Facile' },
+                marathon: { speed: vma * 0.75, label: 'Marathon' },
+                '10k': { speed: vma * 0.87, label: '10K' },
+                '5k': { speed: vma * 0.93, label: '5K' },
+                fractionne: { speed: vma * 1.05, label: 'Fractionné' }
+            };
+            mettreAJourAlludesSeances();
+        }
+
+        function mettreAJourAlludesSeances() {
+            if (!currentVMA) return;
+
+            // Fonction pour convertir km/h en allure min/km
+            function formatPace(speedKmH) {
+                const minPerKm = 60 / speedKmH;
+                const min = Math.floor(minPerKm);
+                const sec = Math.round((minPerKm - min) * 60);
+                return `${min}'${sec.toString().padStart(2, '0')}"`;
+            }
+
+            // Récupérer tous les éléments affichant les détails de séances
+            const details = document.querySelectorAll('.training-details');
+
+            details.forEach(detail => {
+                // Toujours partir du texte original stocké dans l'attribut data
+                let text = detail.getAttribute('data-original-text') || detail.textContent;
+
+                // Remplacer les labels d'allure par les valeurs numériques
+                Object.keys(allureZones).forEach(key => {
+                    const zone = allureZones[key];
+                    const paceStr = formatPace(zone.speed);
+
+                    // Remplacer "Allure facile", "allure facile", "Facile", etc.
+                    const patterns = [
+                        new RegExp(`allure\\s+${key.replace('k', 'K').toLowerCase()}`, 'gi'),
+                        new RegExp(`allure\\s+${zone.label.toLowerCase()}`, 'gi'),
+                        new RegExp(`${zone.label}`, 'gi')
+                    ];
+
+                    patterns.forEach(pattern => {
+                        text = text.replace(pattern, `${zone.label} (${paceStr}/km)`);
+                    });
+                });
+
+                detail.textContent = text;
+            });
+        }
+
+        function updateVmaCalcTeaser(vma) {
+            const teaser = document.getElementById('vmaCalcTeaser');
+            if (!teaser) return;
+            teaser.innerHTML = `VMA actuelle : <strong style="color:#ff5a36;">${vma} km/h</strong> — cliquez pour voir le détail des allures.`;
+        }
+
+        const citations = [
+            { text: "Je suis le plus grand.", author: "Muhammad Ali" },
+            { text: "Impossible n'est qu'un mot.", author: "Muhammad Ali" },
+            { text: "Ne laisse jamais quelqu'un te dire que tu ne peux pas faire quelque chose.", author: "Will Smith" },
+            { text: "La plus grande gloire de la vie ne consiste pas à ne jamais tomber, mais à se relever chaque fois qu'on tombe.", author: "Nelson Mandela" },
+            { text: "Champions gardent jouer jusqu'à ce qu'ils l'obtiennent juste.", author: "Billie Jean King" },
+            { text: "La seule façon de faire du grand travail est d'aimer ce que vous faites.", author: "Steve Jobs" },
+            { text: "Votre temps est limité, ne le gaspillez pas à vivre la vie de quelqu'un d'autre.", author: "Steve Jobs" },
+            { text: "Le succès n'est pas final, l'échec n'est pas fatal.", author: "Winston Churchill" },
+            { text: "Vous n'échouez que si vous arrêtez d'essayer.", author: "John C. Maxwell" },
+            { text: "Fais ce que tu as peur de faire.", author: "Eleanor Roosevelt" },
+            { text: "L'excellence est un art remporté par la pratique.", author: "Aristote" },
+            { text: "Je ne perds jamais. Soit j'gagne, soit j'apprends.", author: "Nelson Mandela" },
+            { text: "Il n'y a pas de secrets à la réussite. C'est le résultat de la préparation, du travail acharné et de l'apprentissage de l'échec.", author: "Colin Powell" },
+            { text: "Crois en toi et tu seras à mi-chemin du succès.", author: "Theodore Roosevelt" },
+            { text: "L'avenir appartient à ceux qui croient à la beauté de leurs rêves.", author: "Eleanor Roosevelt" },
+            { text: "Le chemin vers le succès passe par l'action.", author: "Tony Robbins" },
+            { text: "Un objectif sans plan n'est qu'un vœu.", author: "Antoine de Saint-Exupéry" },
+            { text: "La discipline est de choisir ce que tu veux le plus, plutôt que ce que tu veux maintenant.", author: "Abraham Lincoln" },
+            { text: "Chaque grand réalisateur a dû commencer quelque part.", author: "Oprah Winfrey" },
+            { text: "Tu ne peux pas servir à deux maîtres. Tu dois choisir.", author: "Kobe Bryant" },
+            { text: "Champions ne sont pas faits dans les gymnases. Les champions sont faits de quelque chose qu'ils ont au plus profond — un désir, un rêve, une vision.", author: "Muhammad Ali" },
+            { text: "Vous devez avoir confiance en vous et croire que vous êtes destiné à faire ce que vous rêvez.", author: "Usain Bolt" },
+            { text: "La clé du succès est de vous concentrer sur les objectifs, pas sur les obstacles.", author: "Kobe Bryant" },
+            { text: "Durabilité + détermination = excellence.", author: "Serena Williams" },
+            { text: "L'adversité n'est pas votre ennemie, c'est votre professeur.", author: "Denzel Washington" },
+            { text: "Commencez là où vous êtes. Utilisez ce que vous avez. Faites ce que vous pouvez.", author: "Arthur Ashe" },
+            { text: "Le seul endroit où le succès vient avant le travail, c'est dans le dictionnaire.", author: "Vince Lombardi" },
+            { text: "La graine de la grande découverte se trouve généralement dans la grande persévérance.", author: "Clarence Darrow" },
+            { text: "Il y a deux options: faire ou ne pas faire, il n'y a pas d'essayer.", author: "Yoda" },
+            { text: "Tu peux être l'esclave de tes pensées ou le maître.", author: "Unknown" },
+            { text: "Douleur est temporaire, fierté est pour toujours.", author: "Lance Armstrong" },
+            { text: "Chaque jour, tu dois te battre pour améliorer.", author: "Alberto Contador" },
+            { text: "Le vélo, c'est la liberté.", author: "Eddy Merckx" },
+            { text: "L'effort est la clé du succès.", author: "Christophe Froome" },
+            { text: "Votre potentiel n'est limité que par la croyance que vous ne pouvez pas l'atteindre.", author: "Simon Sinek" },
+            { text: "Le prix du grand succès est souvent la grande discipline.", author: "Unknown" },
+            { text: "Tu dois être le changement que tu veux voir dans le monde.", author: "Gandhi" },
+            { text: "La vraie force vient de celui qui continue quand il n'a pas envie de continuer.", author: "Dwayne Johnson" },
+            { text: "L'impossible est juste le possible que quelqu'un n'a pas encore accompli.", author: "Unknown" },
+            { text: "Chaque maître était autrefois un apprenti.", author: "Unknown" },
+            { text: "La victoire appartient aux plus persévérants.", author: "Napoléon Bonaparte" },
+            { text: "Je ne suis pas venu ici pour participer, je suis venu pour combattre.", author: "Muhammad Ali" },
+            { text: "L'une des plus belles choses du sport est l'humilité qu'il t'apprend.", author: "Michael Phelps" },
+            { text: "L'entraînement dur devient victoire facile.", author: "Michael Phelps" },
+            { text: "Laisse la fierté être ta motivation.", author: "Ryan Shazir" },
+            { text: "C'est en faisant que tu deviens fort.", author: "Cristiano Ronaldo" },
+            { text: "Si tu rêves d'être grand, tu dois travailler dur.", author: "Messi / Ronaldo" },
+            { text: "Chaque jour est une nouvelle opportunité de devenir meilleur.", author: "Rafael Nadal" },
+            { text: "La confiance vient de la préparation et du travail acharné.", author: "Serena Williams" },
+            { text: "Je suis pas née comme ça, je me suis construite.", author: "Serena Williams" }
+        ];
+
+        function afficherCitationDuJour() {
+            const today = new Date();
+            const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 86400000);
+            const index = dayOfYear % citations.length;
+            const citation = citations[index];
+
+            document.getElementById('quoteText').textContent = `"${citation.text}"`;
+            document.getElementById('quoteAuthor').textContent = `— ${citation.author}`;
+        }
+
+        let lastSyncTime = Date.now();
+        let syncCheckInterval = null;
+        let isSyncing = false;  // État de synchronisation
+
+        async function verifierChangementsDistants() {
+            if (!storageAvailable) return;
+            try {
+                // Récupérer les 4 clés en parallèle (plus rapide, moins de risque de timeout)
+                const [distantProgress, distantVMA, distantHydration, distantCurrentVMA] = await Promise.allSettled([
+                    window.storage.get('progressData', true),
+                    window.storage.get('vmaHistory', true),
+                    window.storage.get('hydrationLog', true),
+                    window.storage.get('currentVMA', true)
+                ]);
+
+                let changementDetecte = false;
+                
+                if (distantProgress.status === 'fulfilled' && distantProgress.value && distantProgress.value.value) {
+                    try {
+                        const distantData = JSON.parse(distantProgress.value.value);
+                        const merged = mergeProgressData(progressData, distantData);
+                        if (JSON.stringify(merged) !== JSON.stringify(progressData)) {
+                            progressData = merged;
+                            changementDetecte = true;
+                        }
+                    } catch (e) { /* données distantes invalides, ignorées */ }
+                }
+                
+                if (distantVMA.status === 'fulfilled' && distantVMA.value && distantVMA.value.value) {
+                    try {
+                        const distantData = JSON.parse(distantVMA.value.value);
+                        const merged = mergeArrayById(vmaHistory, distantData, 'id');
+                        merged.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+                        if (JSON.stringify(merged) !== JSON.stringify(vmaHistory)) {
+                            vmaHistory = merged;
+                            changementDetecte = true;
+                        }
+                    } catch (e) { /* données distantes invalides, ignorées */ }
+                }
+                
+                if (distantHydration.status === 'fulfilled' && distantHydration.value && distantHydration.value.value) {
+                    try {
+                        const distantData = JSON.parse(distantHydration.value.value);
+                        const merged = mergeArrayById(hydrationLog, distantData, 'timestamp');
+                        if (JSON.stringify(merged) !== JSON.stringify(hydrationLog)) {
+                            hydrationLog = merged;
+                            changementDetecte = true;
+                        }
+                    } catch (e) { /* données distantes invalides, ignorées */ }
+                }
+
+                if (distantCurrentVMA.status === 'fulfilled' && distantCurrentVMA.value && distantCurrentVMA.value.value) {
+                    try {
+                        const distantVMA = parseFloat(distantCurrentVMA.value.value);
+                        if (!isNaN(distantVMA) && distantVMA > 0 && distantVMA !== currentVMA) {
+                            currentVMA = distantVMA;
+                            changementDetecte = true;
+                        }
+                    } catch (e) { /* données distantes invalides, ignorées */ }
+                }
+
+                if (changementDetecte) {
+                    // Mettre à jour l'affichage
+                    refreshAllStatuses();
+                    renderVmaHistory();
+                    updateHydrationDisplay();
+                    afficherVMAActuelle();
+                }
+                lastSyncTime = Date.now();
+            } catch (e) {
+                console.debug('Vérification distante ignorée');
+            }
+        }
+
+        function demarrerSynchronisationTempsReel() {
+            if (!storageAvailable) return;
+            // Décaler le démarrage aléatoirement (0-5s) pour éviter que 5 appareils n'interrogent le stockage au même instant
+            const delaiInitial = Math.random() * 5000;
+            setTimeout(() => {
+                verifierChangementsDistants();
+                // Vérifier les changements distants toutes les 20 secondes
+                syncCheckInterval = setInterval(() => {
+                    verifierChangementsDistants();
+                }, 20000);
+            }, delaiInitial);
+        }
+
+        function arreterSynchronisationTempsReel() {
+            if (syncCheckInterval) {
+                clearInterval(syncCheckInterval);
+                syncCheckInterval = null;
+            }
+        }
+
+        function getLastSyncDisplay() {
+            const now = Date.now();
+            const diffSec = Math.floor((now - lastSyncTime) / 1000);
+            if (diffSec < 60) return 'à l\'instant';
+            if (diffSec < 3600) return `il y a ${Math.floor(diffSec / 60)}m`;
+            return `il y a ${Math.floor(diffSec / 3600)}h`;
+        }
+
+        function afficherStatutStockage() {
+            const el = document.getElementById('storageStatusIndicator');
+            if (!el) return;
+            if (storageAvailable) {
+                if (isSyncing) {
+                    // État: EN COURS DE SYNCHRONISATION (orange/bleu)
+                    el.innerHTML = `<span style="display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; background: rgba(241, 196, 15, 0.1); border: 1px solid rgba(241, 196, 15, 0.4); border-radius: 8px;">
+                        <span style="display: inline-flex; align-items: center; gap: 6px;">
+                            <span style="display: inline-block; width: 8px; height: 8px; background: #f1c40f; border-radius: 50%; animation: spin 1s linear infinite;"></span>
+                            <strong style="color: #f39c12;">Synchronisation en cours...</strong>
+                        </span>
+                    </span>`;
+                } else {
+                    // État: SYNCHRONISÉ (vert)
+                    const syncTime = getLastSyncDisplay();
+                    el.innerHTML = `<span style="display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; background: rgba(39, 174, 96, 0.1); border: 1px solid rgba(39, 174, 96, 0.3); border-radius: 8px;">
+                        <span style="display: inline-flex; align-items: center; gap: 6px;">
+                            <span style="display: inline-block; width: 8px; height: 8px; background: #27ae60; border-radius: 50%; animation: pulse 2s infinite;"></span>
+                            <strong style="color: #27ae60;">✓ Synchronisé</strong>
+                        </span>
+                        <span style="color: #666; font-size: 0.85em;">${syncTime}</span>
+                        <button onclick="forcerSynchronisation()" id="manualSyncBtn" style="background:none; border:1px solid #27ae60; color:#27ae60; border-radius:6px; padding:3px 8px; font-size:0.8em; cursor:pointer; transition: all 0.2s;">🔄 Actualiser</button>
+                    </span>`;
+                }
+            } else {
+                // État: PAS DE STOCKAGE PARTAGÉ (rouge/gris)
+                el.innerHTML = '💾 <strong style="color:#e74c3c;">Pas de stockage partagé</strong> — utilisez export/import pour le partager entre appareils.';
+            }
+        }
+
+        async function forcerSynchronisation() {
+            const btn = document.getElementById('manualSyncBtn');
+            if (!btn) return;
+
+            // Avant: orange
+            btn.textContent = '⏳ Actualisation...';
+            btn.style.color = '#f39c12';
+            btn.style.borderColor = '#f39c12';
+            btn.disabled = true;
+
+            // Sync
+            await verifierChangementsDistants();
+            restaurerVMAActuelle();
+            afficherVMAActuelle();
+
+            // Après: vert
+            btn.textContent = '✓ À jour';
+            btn.style.color = '#27ae60';
+            btn.style.borderColor = '#27ae60';
+            btn.disabled = false;
+
+            // Revenir à normal après 2s
+            setTimeout(() => {
+                btn.textContent = '🔄 Actualiser';
+                btn.disabled = false;
+            }, 2000);
+        }
+
+        loadNightModePreference();
+        afficherCitationDuJour();
+        initializeProgram();
+        updateAllWeekProgress();
+        
+        // Masquer l'écran de chargement dès que la structure de la page est prête
+        // (les données de progression/VMA/hydratation se complètent juste après, sans bloquer l'affichage)
+        masquerOverlayChargement();
+        
+        // Charger toutes les données partagées en parallèle (accélère nettement le démarrage)
+        (async () => {
+            await Promise.allSettled([
+                chargerDonneesPartagees(),
+                chargerHydrationLog(),
+                chargerCurrentVMA()
+            ]);
+            // Restaurer et afficher la VMA
+            restaurerVMAActuelle();
+            // S'assurer que l'affichage est à jour (même si vmaHistory est vide)
+            afficherVMAActuelle();
+            // Afficher le statut de synchronisation
+            afficherStatutStockage();
+            // Démarrer la sync temps réel
+            demarrerSynchronisationTempsReel();
+        })();
+    </script>
+</body>
+</html>
